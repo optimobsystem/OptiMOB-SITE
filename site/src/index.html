@@ -9,282 +9,195 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>/*@css*/</style>
 <!--@body-->
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="nav-logo" href="#topo" aria-label="OptiMOB — início">{{LOGO_SEM_REGUA}}</a>
-    <nav class="nav-links mono" aria-label="Secções">
-      <a href="#demo">Demo</a>
-      <a href="#para-quem">Para quem</a>
-      <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#faq">Perguntas</a>
-    </nav>
-    <a class="btn btn-solid nav-cta" href="#acesso">Entrar na lista</a>
-  </div>
-</header>
-
-<main id="topo">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-txt">
-        <p class="eyebrow mono"><i class="sq"></i>Extensão para SketchUp · Acesso antecipado</p>
-        <h1>Do modelo ao corte,<br>em <span class="blue">um parâmetro.</span></h1>
-        <p class="lead">Blocos paramétricos de marcenaria que calculam peças, orlas e chapas enquanto desenha. Mude uma medida e a lista de corte acompanha.</p>
-
-        <form class="wl" name="lista-espera" method="POST" data-origem="topo" novalidate>
-          <input type="hidden" name="form-name" value="lista-espera">
-          <input type="hidden" name="origem" value="topo">
-          <p class="hp" aria-hidden="true"><label>Não preencher <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="wl-row">
-            <label class="wl-f wl-email" for="wlEmail1"><span class="mono">Email</span>
-              <input type="email" id="wlEmail1" name="email" required autocomplete="email" placeholder="nome@oficina.com">
-            </label>
-            <label class="wl-f wl-perfil" for="wlPerfil1"><span class="mono">Sou</span>
-              <select id="wlPerfil1" name="perfil" required>
-                <option value="" disabled selected>Escolher</option>
-                <option value="Marcenaria">Marcenaria</option>
-                <option value="Designer de interiores">Designer de interiores</option>
-                <option value="Fábrica de mobiliário">Fábrica de mobiliário</option>
-                <option value="Outro">Outro</option>
-              </select>
-            </label>
-            <button type="submit" class="btn btn-solid wl-btn">Quero acesso antecipado <span aria-hidden="true">→</span></button>
-          </div>
-          <label class="wl-ok" for="wlOk1"><input type="checkbox" id="wlOk1" name="consentimento" required><span class="tg-box"></span><span>Aceito que a OptiMOB guarde o meu email e perfil para me contactar sobre o acesso antecipado. Pode pedir para os apagar a qualquer momento.</span></label>
-          <p class="wl-msg mono" role="status" aria-live="polite"></p>
-          <p class="wl-note">Gratuito para entrar. Avisamos quando a versão de teste estiver pronta.</p>
-        </form>
-      </div>
-
-      <figure class="hero-vis" aria-label="Módulo a ajustar a largura automaticamente">
-        <div class="hv-grid" aria-hidden="true"></div>
-        <figcaption class="hv-tag mono"><i></i>Parâmetro · Largura</figcaption>
-        <div class="hv-draw" id="heroDraw"></div>
-        <div class="hv-read mono">
-          <div><span>L</span><b id="hvL">1800</b><small>mm</small></div>
-          <div><span>Peças</span><b id="hvP">19</b></div>
-          <div><span>Orla</span><b id="hvO">41,5</b><small>m</small></div>
-        </div>
-      </figure>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#topo" aria-label="OptiMOB — início">{{LOGO_SEM_REGUA}}</a>
+      <nav class="nav-links mono" aria-label="Secções">
+        <a href="#como">Como funciona</a>
+        <a href="#precos">Preços</a>
+        <a href="#faq">Perguntas</a>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="#acesso">Entrar na lista</a>
     </div>
-  </section>
+  </header>
 
-  <!-- PROCESSO -->
-  <section class="band" id="processo">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow mono">Como funciona</p>
-        <h2>Três passos entre a ideia e a máquina.</h2>
-      </div>
-      <ol class="steps">
-        <li>
-          <span class="step-n mono">01</span>
-          <h3>Modelar</h3>
-          <p>Insira um bloco OptiMOB no seu modelo SketchUp. Roupeiros, cozinhas, estantes e móveis de TV já vêm construídos como em oficina.</p>
-          <div class="step-tag mono">3D</div>
-        </li>
-        <li>
-          <span class="step-n mono">02</span>
-          <h3>Parametrizar</h3>
-          <p>Ajuste largura, altura, divisões, prateleiras e espessura. Cada peça interna recalcula a sua medida, encaixe e orla.</p>
-          <div class="step-tag mono on">PARAM</div>
-        </li>
-        <li>
-          <span class="step-n mono">03</span>
-          <h3>Cortar</h3>
-          <p>Gere a lista de corte, o plano de corte por chapa e as etiquetas de cada peça, prontos para a seccionadora ou para a CNC.</p>
-          <div class="step-tag mono">CNC</div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- DEMO -->
-  <section class="band" id="demo">
-    <div class="wrap">
-      <div class="sec-head split">
+  <main id="topo">
+    <section class="topo">
+      <div class="wrap topo-in">
         <div>
-          <p class="eyebrow mono">Experimente</p>
-          <h2>Mexa nas medidas. Veja o corte a mudar.</h2>
+          <p class="eyebrow mono"><i class="sq"></i>Extensão para SketchUp</p>
+          <h1>Do modelo ao corte,<br>em <span class="blue">um parâmetro.</span></h1>
+          <p class="lead">Desenhe o móvel no SketchUp e saia com a lista de peças, o plano de corte e o orçamento.</p>
+          <p class="topo-botoes">
+            <a class="btn btn-solid" href="#acesso">Quero acesso antecipado <span aria-hidden="true">→</span></a>
+            <a class="btn" href="#como">Ver como funciona</a>
+          </p>
+          <ul class="vistos mono">
+            <li>Dentro do SketchUp</li>
+            <li>7 dias de teste grátis</li>
+            <li>Em 10 línguas</li>
+          </ul>
         </div>
-        <p class="sec-note">Uma versão simplificada do configurador, a correr aqui no navegador.</p>
+        <figure class="ecra"><video autoplay muted loop playsinline preload="metadata" poster="media/hero.jpg" aria-label="Uma cozinha a ser montada módulo a módulo, com portas e gavetas a abrir"><source src="media/hero.mp4" type="video/mp4"></video></figure>
       </div>
+    </section>
 
-      <div class="app" id="configurador">
-        <div class="app-bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="mono app-file" id="appFile">ROUPEIRO_2M.skp</span>
-          <span class="chip chip-live mono"><i></i>Ao vivo</span>
+    <section class="band" id="como">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow mono">Como funciona</p>
+          <h2>Quatro passos, do desenho à chapa.</h2>
         </div>
+        <ol class="passos">
+  <li class="passo">
+  <div class="passo-txt">
+    <span class="passo-n mono">01</span>
+    <h3>Mude uma medida.</h3>
+    <p>Escreva a largura, a altura ou a profundidade. O móvel ajusta-se e a lista de peças acompanha, com as medidas reais de cada peça.</p>
+  </div>
+  <figure class="ecra"><video autoplay muted loop playsinline preload="metadata" poster="media/med.jpg" aria-label="Um módulo de gavetas a mudar de largura, altura e profundidade, com a lista de peças a actualizar-se ao lado"><source src="media/med.mp4" type="video/mp4"></video></figure>
+</li>
+<li class="passo">
+  <div class="passo-txt">
+    <span class="passo-n mono">02</span>
+    <h3>Escolha o material.</h3>
+    <p>Troque a cor das frentes e veja a cozinha inteira mudar, antes de cortar uma única chapa.</p>
+  </div>
+  <figure class="ecra"><video autoplay muted loop playsinline preload="metadata" poster="media/mat.jpg" aria-label="A mesma cozinha com vários materiais"><source src="media/mat.mp4" type="video/mp4"></video></figure>
+</li>
+<li class="passo">
+  <div class="passo-txt">
+    <span class="passo-n mono">03</span>
+    <h3>Corte sem fazer contas.</h3>
+    <p>A lista de peças, o plano de corte e as etiquetas saem do próprio modelo.</p>
+  </div>
+  <figure class="ecra"><img src="apresentacao/corte.png" alt="Janela do plano de corte, com as chapas arrumadas" loading="lazy"></figure>
+</li>
+<li class="passo">
+  <div class="passo-txt">
+    <span class="passo-n mono">04</span>
+    <h3>Envie para a máquina.</h3>
+    <p>Ficheiros G-code e DXF, com simulador para ver o corte antes. A parte CNC está em Beta.</p>
+  </div>
+  <figure class="ecra"><img src="apresentacao/simulador.png" alt="Simulador de G-code do OptiMOB" loading="lazy"></figure>
+</li>
 
-        <div class="app-grid">
-          <form class="params" id="params" aria-label="Parâmetros do módulo">
-            <div class="params-h mono">Parâmetros</div>
-            <div class="field">
-              <label for="pL"><span>Largura</span><output id="oL" class="mono"></output></label>
-              <input type="range" id="pL" min="300" max="2700" step="10" value="1800">
-            </div>
-            <div class="field">
-              <label for="pA"><span>Altura</span><output id="oA" class="mono"></output></label>
-              <input type="range" id="pA" min="400" max="2600" step="10" value="2400">
-            </div>
-            <div class="field">
-              <label for="pP"><span>Profundidade</span><output id="oP" class="mono"></output></label>
-              <input type="range" id="pP" min="250" max="650" step="10" value="580">
-            </div>
-            <div class="field">
-              <label for="pM"><span>Módulos</span><output id="oM" class="mono"></output></label>
-              <input type="range" id="pM" min="1" max="4" step="1" value="2">
-            </div>
-            <div class="field">
-              <label for="pN"><span>Prateleiras por módulo</span><output id="oN" class="mono"></output></label>
-              <input type="range" id="pN" min="0" max="8" step="1" value="4">
-            </div>
-            <fieldset class="field seg-field">
-              <legend>Espessura da chapa</legend>
-              <div class="seg" role="radiogroup">
-                <input type="radio" name="pE" id="pE16" value="16"><label for="pE16" class="mono">16</label>
-                <input type="radio" name="pE" id="pE18" value="18" checked><label for="pE18" class="mono">18</label>
-                <input type="radio" name="pE" id="pE19" value="19"><label for="pE19" class="mono">19</label>
-                <input type="radio" name="pE" id="pE25" value="25"><label for="pE25" class="mono">25</label>
-              </div>
-            </fieldset>
-            <div class="toggles">
-              <label class="tg" for="pDoors"><input type="checkbox" id="pDoors" checked><span class="tg-box"></span>Portas</label>
-              <label class="tg" for="pPlinth"><input type="checkbox" id="pPlinth" checked><span class="tg-box"></span>Rodapé</label>
-            </div>
-          </form>
+        </ol>
+        <p class="mais"><a href="apresentacao.html">Ver todas as ferramentas na apresentação <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
 
-          <div class="view">
-            <div class="view-grid" aria-hidden="true"></div>
-            <div class="view-tag mono"><i></i><span id="viewTag">ROUPEIRO_2M</span></div>
-            <div class="view-svg" id="drawing" role="img" aria-label="Desenho do módulo com cotas"></div>
-            <div class="stats">
-              <div><span class="mono">Peças</span><b id="sPecas">—</b></div>
-              <div><span class="mono">Chapas</span><b id="sChapas">—</b></div>
-              <div><span class="mono">Aproveitamento</span><b id="sAprov" class="blue">—</b></div>
-              <div><span class="mono">Orla</span><b id="sOrla">—</b></div>
-            </div>
-          </div>
+<section class="band" id="incluido">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">Também incluído</p>
+      <h2>O resto do trabalho da oficina.</h2>
+    </div>
+    <ul class="extras">
+<li class="extra">
+<h3>145 módulos e peças prontos</h3>
+<p>Cozinha com torres, cantos e armários de parede, painéis rectos e curvos e iluminação LED.</p>
+</li>
+<li class="extra">
+<h3>Ferragens e furação</h3>
+<p>Dobradiças, corrediças, puxadores, minifix e cavilha, contados na lista.</p>
+</li>
+<li class="extra">
+<h3>Orçamento</h3>
+<p>Preço para o cliente em PDF e pedido de cotação separado por fornecedor.</p>
+</li>
+<li class="extra">
+<h3>Desenhos e montagem</h3>
+<p>Desenhos técnicos com cotas e plano de montagem, prontos a imprimir.</p>
+</li>
+<li class="extra">
+<h3>Etiquetas</h3>
+<p>Uma por peça, com código QR, para não haver trocas na oficina.</p>
+</li>
+<li class="extra">
+<h3>Máquinas (Beta)</h3>
+<p>CNC, furadoras e listas para seccionadoras (Homag, SCM, Biesse, Giben).</p>
+</li>
+    </ul>
+  </div>
+</section>
 
-          <div class="nest">
-            <div class="panel-h">
-              <span class="mono">Plano de corte · chapa 2750 × 1830</span>
-              <div class="tabs" id="sheetTabs" role="tablist" aria-label="Chapas"></div>
-            </div>
-            <div class="nest-svg" id="nesting" role="img" aria-label="Distribuição das peças na chapa"></div>
-          </div>
-
-          <div class="list">
-            <div class="panel-h"><span class="mono">Lista de corte</span><span class="mono dim" id="listMat">MDF 18 mm</span></div>
-            <div class="table-wrap">
-              <table class="cut mono" id="cutList">
-                <thead><tr><th>Cód.</th><th>Peça</th><th class="r">Qtd</th><th class="r">C × L (mm)</th><th class="r">Orla</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
+    <section class="band" id="precos">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow mono">Preços</p>
+          <h2>Licença anual, por empresa.</h2>
         </div>
-      </div>
-
-      <div class="lib-head">
-        <p class="eyebrow mono">Biblioteca de blocos</p>
-        <p class="sec-note">Abra um destes módulos no configurador.</p>
-      </div>
-      <div class="lib" id="lib"></div>
-    </div>
-  </section>
-
-  <!-- PARA QUEM -->
-  <section class="band" id="para-quem">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow mono">Para quem é</p>
-        <h2>Feito para quem desenha e para quem corta.</h2>
-      </div>
-      <div class="aud">
-        <article>
-          <span class="mono aud-k">Marcenarias</span>
-          <h3>Menos tempo a fazer listas à mão.</h3>
-          <p>A lista de corte e as orlas saem do próprio desenho. Uma alteração do cliente deixa de significar refazer contas.</p>
-        </article>
-        <article>
-          <span class="mono aud-k">Designers de interiores</span>
-          <h3>Projetos que a oficina consegue fabricar.</h3>
-          <p>Desenhe com módulos que já respeitam espessuras e encaixes reais, e entregue medidas em que o marceneiro confia.</p>
-        </article>
-        <article>
-          <span class="mono aud-k">Fábricas de mobiliário</span>
-          <h3>Do orçamento à CNC sem redigitar.</h3>
-          <p>Peças, chapas e orla contadas para o orçamento, e etiquetas por peça para acompanhar cada componente até à montagem.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FUNCIONALIDADES -->
-  <section class="band" id="funcionalidades">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow mono">Funcionalidades</p>
-        <h2>Tudo o que a marcenaria calcula à mão, calculado por si.</h2>
-      </div>
-      <div class="feats" id="feats"></div>
-    </div>
-  </section>
-
-  <!-- OFICINA -->
-  <section class="band" id="oficina">
-    <div class="wrap shop">
-      <div class="shop-txt">
-        <p class="eyebrow mono">Na oficina</p>
-        <h2>Cada peça sai identificada.</h2>
-        <p>O OptiMOB imprime uma etiqueta por peça: módulo, nome, medidas finais e lados com orla. Quem monta não precisa de abrir o desenho para saber onde cada peça vai.</p>
-        <ul class="shop-list mono">
-          <li><i></i>Lista de corte para a seccionadora</li>
-          <li><i></i>Plano de corte por chapa</li>
-          <li><i></i>Etiquetas de peça com código de rastreio</li>
-          <li><i></i>Resumo de material e orla para orçamento</li>
+        <ul class="plans">
+  <li class="plan">
+<h3>Teste</h3>
+<p class="plan-price">Grátis <span class="mono">7 dias</span></p>
+<ul>
+<li>1 computador</li>
+<li>Criar e editar até 3 objectos</li>
+<li>Sem exportação</li>
+</ul>
+</li>
+  <li class="plan plan-main">
+<h3>Profissional</h3>
+<p class="plan-price">249 USD <span class="mono">por ano</span></p>
+<ul>
+<li>1 computador</li>
+<li>Todas as funções</li>
+<li>Exportação e CNC (Beta)</li>
+<li>Actualizações incluídas</li>
+</ul>
+</li>
+  <li class="plan">
+<h3>Equipa</h3>
+<p class="plan-price">599 USD <span class="mono">por ano</span></p>
+<ul>
+<li>5 computadores</li>
+<li>As mesmas funções do Profissional</li>
+<li>Actualizações incluídas</li>
+</ul>
+</li>
         </ul>
+        <p class="plans-note">Preços em dólares dos EUA; podem acrescer impostos conforme o país. As vendas são processadas pela Paddle, que actua como vendedor oficial. Ver os <a href="termos.html">termos</a> e a <a href="reembolso.html">política de reembolso</a>.</p>
       </div>
-      <div class="labels" id="labels" aria-label="Etiquetas de peça geradas a partir do configurador"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ -->
-  <section class="band" id="faq">
-    <div class="wrap faq-wrap">
-      <div class="sec-head">
-        <p class="eyebrow mono">Perguntas</p>
-        <h2>Antes de entrar na lista.</h2>
+    <section class="band" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="sec-head">
+          <p class="eyebrow mono">Perguntas</p>
+          <h2>Antes de entrar na lista.</h2>
+        </div>
+        <div class="faq">
+  <details>
+<summary>O que é o OptiMOB?</summary>
+<p>Uma extensão para SketchUp com móveis paramétricos. Cada móvel é construído peça a peça, ajusta-se quando muda as medidas e gera a lista de corte, as orlas e o plano de corte.</p>
+</details>
+<details>
+<summary>Preciso de saber programar ou de usar componentes dinâmicos?</summary>
+<p>Não. Trabalha com valores: largura, altura, profundidade, número de módulos e prateleiras. O OptiMOB trata das contas.</p>
+</details>
+<details>
+<summary>O que preciso para usar?</summary>
+<p>SketchUp no Windows (testado no SketchUp 2024) e uma conta OptiMOB. Funciona até 7 dias seguidos sem ligação à internet.</p>
+</details>
+<details>
+<summary>Em que línguas está?</summary>
+<p>Português (de Portugal e do Brasil), inglês, espanhol, francês, alemão, indonésio, filipino, turco e árabe.</p>
+</details>
+<details>
+<summary>Já posso comprar?</summary>
+<p>Ainda não. O OptiMOB está em acesso antecipado: entre na lista e escrevemos-lhe quando a versão de teste estiver pronta.</p>
+</details>
+<details>
+<summary>Tenho outra dúvida.</summary>
+<p>Escreva para <span class="mono sel">optimobsystem@gmail.com</span> e respondemos.</p>
+</details>
+        </div>
       </div>
-      <div class="faq">
-        <details open>
-          <summary>O que é o OptiMOB?</summary>
-          <p>Uma extensão para SketchUp com blocos de mobiliário paramétricos. Cada bloco é um móvel construído peça a peça, que se ajusta quando muda as medidas e gera a lista de corte, as orlas e o plano de corte.</p>
-        </details>
-        <details>
-          <summary>Preciso de saber programar ou de usar componentes dinâmicos?</summary>
-          <p>Não. Trabalha com valores: largura, altura, profundidade, número de módulos e prateleiras. O OptiMOB trata das contas.</p>
-        </details>
-        <details>
-          <summary>Como funciona o acesso antecipado?</summary>
-          <p>Deixa o seu email e o tipo de trabalho que faz. Quando a versão de teste estiver pronta, escrevemos-lhe com as instruções de instalação. Usamos o seu email apenas para isso.</p>
-        </details>
-        <details>
-          <summary>Quanto vai custar?</summary>
-          <p>Os preços serão anunciados no lançamento. Quem está na lista de espera é o primeiro a saber.</p>
-        </details>
-        <details>
-          <summary>Tenho uma dúvida que não está aqui.</summary>
-          <p>Escreva para <span class="mono sel">optimobsystem@gmail.com</span> e respondemos.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA FINAL -->
-  <section class="cta" id="acesso">
+    <section class="cta" id="acesso">
     <div class="wrap cta-in">
       <div class="cta-logo">{{LOGO}}</div>
       <h2>Seja das primeiras oficinas a usar o OptiMOB.</h2>
@@ -314,18 +227,18 @@
       </form>
     </div>
   </section>
-</main>
+  </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div class="foot-brand">{{SIMBOLO}}<div><b>OptiMOB</b><span class="mono">Furniture Design System · SketchUp Extension</span></div></div>
-    <span class="mono foot-c">© 2026 OptiMOB · optimobsystem@gmail.com</span>
-  </div>
-</footer>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">{{SIMBOLO}}<div><b>OptiMOB</b><span class="mono">Furniture Design System · SketchUp Extension</span></div></div>
+      <nav class="foot-legal mono" aria-label="Informação legal"><a href="termos.html">Termos</a><a href="privacidade.html">Privacidade</a><a href="reembolso.html">Reembolso</a></nav>
+      <span class="mono foot-c">© 2026 OptiMOB · optimobsystem@gmail.com</span>
+    </div>
+  </footer>
 
-<!-- Botão flutuante: grupo da lista de espera no WhatsApp (link de convite em href) -->
-<a class="wa-float" href="https://chat.whatsapp.com/DWgVTQjmWdYAj9T6ZWHYFd" target="_blank" rel="noopener" aria-label="Entrar no grupo da lista de espera no WhatsApp">
+  <a class="wa-float" href="https://chat.whatsapp.com/DWgVTQjmWdYAj9T6ZWHYFd" target="_blank" rel="noopener" aria-label="Entrar no grupo da lista de espera no WhatsApp">
   <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="wa-txt"><b>Grupo no WhatsApp</b><small class="mono">Lista de espera</small></span>
 </a>
 
-<script>/*@js*/</script>
+  <script>/*@js*/</script>

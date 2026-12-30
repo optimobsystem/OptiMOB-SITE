@@ -15,7 +15,7 @@ DIST = SITE / 'dist'
 
 
 def svg(name):
-    s = (ASSETS / f'{name}.svg').read_text()
+    s = (ASSETS / f'{name}.svg').read_text().replace('#EEF0EA', '#1B1E1E')  # fundo branco
     return re.sub(r'<svg ', '<svg role="img" aria-label="OptiMOB" ', s, count=1)
 
 

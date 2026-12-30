@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Política de privacidade — OptiMOB</title>
+<meta name="description" content="Que dados pessoais o OptiMOB recolhe, para quê, com quem os partilha e quais são os seus direitos.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyLjAiIGZpbGw9IiMxQjFFMUUiLz48Y2lyY2xlIGN4PSI1MC4wIiBjeT0iNDAuMCIgcj0iMjcuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRUVGMEVBIiBzdHJva2Utd2lkdGg9IjcuOCIvPjxyZWN0IHg9IjQ1LjcxIiB5PSIzNS43MSIgd2lkdGg9IjguNTgiIGhlaWdodD0iOC41OCIgZmlsbD0iIzNBQTBGRiIvPjxyZWN0IHg9IjIwLjAiIHk9IjgxLjUiIHdpZHRoPSI0Ny4wIiBoZWlnaHQ9IjUuMCIgZmlsbD0iIzNBQTBGRiIvPjxyZWN0IHg9IjIwLjAiIHk9Ijc4LjU0IiB3aWR0aD0iNS4wIiBoZWlnaHQ9IjEwLjkyIiBmaWxsPSIjM0FBMEZGIi8+PHJlY3QgeD0iNjcuMCIgeT0iNzcuNSIgd2lkdGg9IjEzLjAiIGhlaWdodD0iMTMuMCIgZmlsbD0iIzNBQTBGRiIvPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --graphite:#1B1E1E;--carbon:#111313;--steel:#2A2F30;--ash:#8A918F;--bone:#1B1E1E;--blue:#3AA0FF;
+  --grid:rgba(238,240,234,.045);--err:#FF7A66;--ok:#6FD3A0;--warn:#EF9F27;
+  --display:"Inter","Inter Display",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--graphite);color:var(--bone);font-family:var(--display);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px}
+svg{display:block}
+a{color:inherit}
+p{margin:0}
+.mono{font-family:var(--mono)}
+.blue{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){.wrap{padding-left:32px;padding-right:32px}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,4.4vw,3.2rem)}
+h2{font-size:1.25rem;letter-spacing:-.02em}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blue);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.sq{display:inline-block;width:8px;height:8px;background:var(--blue)}
+.lead{color:var(--ash);margin-top:14px;max-width:56ch}
+
+.btn{font:600.9rem/1 var(--display);text-decoration:none;padding:12px 18px;border:1px solid var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;white-space:nowrap;background:transparent;color:var(--bone);border-radius:0}
+.btn-solid{background:var(--blue);color:var(--graphite)}
+.btn-solid:hover{background:var(--bone);border-color:var(--bone)}
+.btn-ghost{border-color:var(--steel)}
+.btn-ghost:hover{border-color:var(--bone)}
+.btn-sm{padding:8px 12px;font-size:.8rem}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-solid:disabled:hover{background:var(--blue);border-color:var(--blue)}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(17,19,19,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--steel)}
+.nav-in{display:flex;align-items:center;gap:20px;height:64px}
+.nav-logo{width:118px;flex:none}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:16px;min-width:0}
+.who{font-size:.74rem;letter-spacing:.06em;color:var(--ash);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:560px){.who{display:none}}
+
+main{padding-block:64px 96px}
+.card{border:1px solid var(--steel);background:var(--carbon);padding:28px}
+.card+.card{margin-top:20px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.k{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--steel)}
+.grid>div{padding:16px 18px;border-right:1px solid var(--steel)}
+.grid>div:last-child{border-right:0}
+.grid b{display:block;font-size:1.5rem;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div{border-right:0;border-bottom:1px solid var(--steel)}.grid>div:last-child{border-bottom:0}}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--steel);padding:5px 10px}
+.chip i{width:6px;height:6px;background:var(--ash)}
+.chip.ok{color:var(--ok);border-color:rgba(111,211,160,.4)}.chip.ok i{background:var(--ok)}
+.chip.warn{color:var(--warn);border-color:rgba(239,159,39,.45)}.chip.warn i{background:var(--warn)}
+.chip.bad{color:var(--err);border-color:rgba(255,122,102,.45)}.chip.bad i{background:var(--err)}
+.note{margin-top:16px;padding:12px 14px;border:1px solid var(--steel);font-size:.9rem;color:var(--ash)}
+.note.bad{border-color:rgba(255,122,102,.45);color:var(--err)}
+.note.warn{border-color:rgba(239,159,39,.45);color:var(--warn)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--steel)}
+.rows li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--steel)}
+.rows.nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows.sub{font-size:.76rem;color:var(--ash);letter-spacing:.04em}
+.empty{color:var(--ash);padding:14px 0;border-top:1px solid var(--steel)}
+.steps{margin:18px 0 0;padding-left:20px;color:var(--ash);font-size:.92rem}
+.steps li{margin:4px 0}.steps b{color:var(--bone);font-weight:500}
+
+/* entrar / criar conta */
+.auth{max-width:440px;margin:0 auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--steel);margin-bottom:22px}
+.tabs button{font:600.85rem var(--display);padding:12px;background:transparent;color:var(--ash);border:0;cursor:pointer;border-radius:0}
+.tabs button+button{border-left:1px solid var(--steel)}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--graphite)}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.f label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.f input{font:500 1rem var(--display);color:var(--bone);background:var(--graphite);border:1px solid var(--steel);padding:12px 14px;outline:0;border-radius:0;width:100%}
+.f input:focus{border-color:var(--blue)}
+.f input::placeholder{color:#5d6462}
+.link{background:none;border:0;color:var(--blue);font:inherit;font-size:.86rem;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.msg{min-height:1.5em;margin-top:14px;font-size:.84rem}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* rascunho: pré-visualização com dados de exemplo (APAGAR antes de publicar) */
+.draft{margin-top:28px;border:1px dashed var(--steel);padding:16px}
+.draft.k{display:block;margin-bottom:10px}
+.draft.btns{display:flex;gap:8px;flex-wrap:wrap}
+.foot{border-top:1px solid var(--steel);padding:28px 0 48px;color:var(--ash);font-size:.84rem}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.legal{max-width:760px}
+.legal h2{margin:40px 0 12px;font-size:1.2rem}
+.legal p,.legal li{color:#c9ccc6;font-size:.98rem}
+.legal p+p{margin-top:12px}
+.legal ul,.legal ol{margin:10px 0 0;padding-left:22px}.legal li{margin:6px 0}
+.legal a{color:var(--blue)}
+.legal.upd{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);margin-top:14px}
+.ph{background:rgba(239,159,39,.18);color:var(--warn);padding:0 4px;border:1px dashed rgba(239,159,39,.55)}
+.rascunho{margin:22px 0 0;padding:12px 14px;border:1px dashed rgba(239,159,39,.55);color:var(--warn);font-size:.86rem}
+table.t{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
+table.t th,table.t td{text-align:left;padding:10px 12px;border:1px solid var(--steel);vertical-align:top;color:#c9ccc6}
+table.t th{color:var(--ash);font-weight:500;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.foot{border-top:1px solid var(--steel);padding:28px 0 48px;color:var(--ash);font-size:.84rem}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* tema claro */
+:root{--graphite:#FFFFFF;--carbon:#F4F5F2;--steel:#E1E3DE;--ash:#596060;--bone:#1B1E1E;--blue:#1470CC;
+  --blue-a:rgba(20,112,204,.08);--grid:rgba(27,30,30,.035);--grid-b:rgba(20,112,204,.06);--err:#C2361F;--ok:#1E7F55;--warn:#9A5B00;color-scheme:light}
+.nav{background:rgba(255,255,255,.92)}
+.legal p,.legal li,table.t th,table.t td{color:#3A403F}
+.btn,.legal a.btn,header a{border-radius:12px}
+table.t{border-collapse:separate;border-spacing:0;border:1px solid var(--steel);border-radius:14px;overflow:hidden}
+table.t th,table.t td{border-width:0 1px 1px 0}
+table.t tr>*:last-child{border-right:0}
+table.t tr:last-child>*{border-bottom:0}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="https://optimobsystem.com/" aria-label="OptiMOB — início"><svg role="img" aria-label="OptiMOB" xmlns="http://www.w3.org/2000/svg" viewBox="90 -0 8132 2030"><path fill="#1B1E1E" d="M767.0 1584.0C1162.0 1584.0 1444.0 1263.0 1444.0 816.0C1444.0 367.0 1162.0 46.0 767.0 46.0C372.0 46.0 90.0 367.0 90.0 816.0C90.0 1263.0 372.0 1584.0 767.0 1584.0ZM767.0 1416.0C496.0 1416.0 270.0 1202.0 270.0 816.0C270.0 428.0 496.0 214.0 767.0 214.0C1037.0 214.0 1264.0 428.0 1264.0 816.0C1264.0 1202.0 1037.0 1416.0 767.0 1416.0Z"/>
+<path fill="#1B1E1E" d="M1628.0 1978.0H1798.0V1400.0H1800.0C1876.0 1522.0 1993.0 1580.0 2130.0 1580.0C2405.0 1580.0 2588.0 1357.0 2588.0 1032.0C2588.0 706.0 2405.0 484.0 2130.0 484.0C1993.0 484.0 1864.0 542.0 1796.0 660.0H1794.0V504.0H1628.0ZM2104.0 1427.0C1908.0 1427.0 1784.0 1271.0 1784.0 1032.0C1784.0 793.0 1908.0 636.0 2104.0 636.0C2287.0 636.0 2416.0 773.0 2416.0 1032.0C2416.0 1291.0 2287.0 1427.0 2104.0 1427.0Z"/>
+<path fill="#1B1E1E" d="M3205.0 504.0H2991.0V216.0H2821.0V504.0H2633.0V650.0H2821.0V1322.0C2821.0 1481.0 2910.0 1560.0 3091.0 1560.0H3205.0V1414.0H3107.0C3020.0 1414.0 2991.0 1386.0 2991.0 1304.0V650.0H3205.0Z"/>
+<path fill="#1B1E1E" d="M3359.0 1560.0H3529.0V504.0H3359.0Z"/>
+<path fill="#3AA0FF" d="M3790.0 1560.0H4092.0V852.0C4092.0 753.0 4087.0 586.0 4083.0 428.0C4134.0 595.0 4184.0 760.0 4215.0 852.0L4470.0 1560.0H4720.0L4972.0 852.0C5004.0 757.0 5056.0 581.0 5107.0 407.0C5103.0 571.0 5097.0 748.0 5097.0 852.0V1560.0H5398.0V70.0H4949.0L4706.0 764.0C4679.0 852.0 4632.0 1009.0 4596.0 1137.0C4560.0 1009.0 4513.0 852.0 4485.0 764.0L4239.0 70.0H3790.0Z"/>
+<path fill="#3AA0FF" d="M6236.0 1584.0C6637.0 1584.0 6939.0 1290.0 6939.0 816.0C6939.0 341.0 6637.0 46.0 6236.0 46.0C5835.0 46.0 5534.0 341.0 5534.0 816.0C5534.0 1288.0 5835.0 1584.0 6236.0 1584.0ZM6236.0 1312.0C6006.0 1312.0 5844.0 1132.0 5844.0 816.0C5844.0 498.0 6006.0 318.0 6236.0 318.0C6466.0 318.0 6629.0 498.0 6629.0 816.0C6629.0 1132.0 6466.0 1312.0 6236.0 1312.0Z"/>
+<path fill="#3AA0FF" d="M7069.0 1560.0H7700.0C8039.0 1560.0 8222.0 1389.0 8222.0 1140.0C8222.0 928.0 8082.0 800.0 7900.0 783.0V781.0C8064.0 740.0 8167.0 625.0 8167.0 453.0C8167.0 224.0 7987.0 70.0 7666.0 70.0H7069.0ZM7370.0 1318.0V921.0H7662.0C7817.0 921.0 7908.0 999.0 7908.0 1123.0C7908.0 1247.0 7815.0 1318.0 7657.0 1318.0ZM7370.0 689.0V312.0H7643.0C7778.0 312.0 7861.0 385.0 7861.0 501.0C7861.0 616.0 7778.0 689.0 7643.0 689.0Z"/>
+<rect fill="#3AA0FF" x="3348.8" y="79.6" width="190.4" height="190.4"/></svg></a>
+    <div class="nav-right"><a class="btn btn-ghost btn-sm" href="https://optimobsystem.com/">Voltar ao site</a></div>
+  </div>
+</header>
+<main class="wrap legal">
+  <p class="eyebrow mono"><i class="sq"></i>Informação legal</p>
+  <h1>Política de privacidade</h1>
+  <p class="lead">Que dados recolhemos, para quê, durante quanto tempo e que direitos tem (RGPD).</p>
+  <p class="upd mono">Última actualização: 30/12/2026</p>
+
+<h2>1. Quem é responsável pelos dados</h2>
+<p>O responsável pelo tratamento é a LOT DOMO - COMÉRCIO E SERVIÇOS, (SU), LDA, sociedade registada em Angola com o n.º 15836-24, com sede em Bairro Jacinto Xipa, Rua da Nice, casa n.º 123, Viana, Luanda, Angola. Contacto para privacidade: <a href="mailto:optimobsystem@gmail.com">optimobsystem@gmail.com</a>.</p>
+
+<h2>2. Que dados recolhemos e para quê</h2>
+<table class="t">
+  <tr><th>Dados</th><th>Para quê</th><th>Base legal</th></tr>
+  <tr><td>Nome (opcional), email e palavra-passe</td><td>Criar e manter a sua conta e permitir o início de sessão no site e no plugin. A palavra-passe é guardada de forma cifrada (nunca em texto simples) e nós não a conseguimos ler.</td><td>Execução do contrato</td></tr>
+  <tr><td>Plano, datas da licença, número de postos</td><td>Dizer ao plugin o que a sua licença permite.</td><td>Execução do contrato</td></tr>
+  <tr><td>Identificador e nome de cada computador ligado (posto), datas de utilização</td><td>Controlar o número de postos do plano e libertar um posto quando termina a sessão.</td><td>Execução do contrato; interesse legítimo em evitar uso indevido</td></tr>
+  <tr><td>Referências do pagamento (identificadores da assinatura e do cliente no Paddle, estado, datas)</td><td>Activar, renovar e terminar a sua licença conforme o pagamento.</td><td>Execução do contrato; obrigação legal</td></tr>
+  <tr><td>Registos técnicos do serviço (por exemplo endereço IP e hora de acesso)</td><td>Segurança, prevenção de abusos e resolução de erros.</td><td>Interesse legítimo</td></tr>
+  <tr><td>As mensagens que nos enviar</td><td>Responder-lhe.</td><td>Interesse legítimo; execução do contrato</td></tr>
+</table>
+<p>O plugin <b>não envia os seus modelos nem os seus projectos</b> para os nossos servidores: ficam no seu computador. O que o plugin envia é o necessário para a conta e a licença (secção acima).</p>
+<p><b>Lista de espera do site: se se inscrever, guardamos o email, o tipo de trabalho que indicar, a língua, o local da página onde se inscreveu e o seu consentimento, para o contactar sobre o acesso antecipado. Base legal: o seu consentimento, que pode retirar a qualquer momento. </p>
+
+<h2>3. Pagamentos</h2>
+<p>O pagamento é tratado pelo <b>Paddle</b> (Paddle.com Market Limited), que é o vendedor oficial. O Paddle recolhe os dados de pagamento (cartão, morada de facturação, NIF para a factura) e é <b>responsável independente</b> por esses dados, segundo a <a href="https://www.paddle.com/legal/privacy">política de privacidade do Paddle</a>. Nós recebemos apenas as referências da assinatura e o seu email, e <b>não vemos nem guardamos</b> os dados do cartão.</p>
+
+<h2>4. Com quem partilhamos</h2>
+<ul>
+  <li><b>Supabase</b>: base de dados e autenticação da conta. Os dados ficam num servidor na União Europeia (Paris, França).</li>
+  <li><b>Paddle</b>: pagamentos e facturação, como explicado acima.</li>
+  <li><strong>GitHub</strong> (GitHub Pages): alojamento do site, que entrega as páginas e pode registar o endereço IP dos acessos.</li>
+  <li><strong>Resend</strong>: envio do email de confirmação da lista de espera.</li>
+  <li><b>Google Fonts</b>: as páginas carregam os tipos de letra (Inter e JetBrains Mono) dos servidores da Google, que por isso recebe o seu endereço IP. </li>
+  <li>Autoridades, quando a lei o exigir.</li>
+</ul>
+<p>Não vendemos os seus dados nem os usamos para publicidade de terceiros. Como somos de Angola e alguns fornecedores estão noutros países (por exemplo nos EUA), os dados podem passar fora do seu país. Quando o RGPD se aplica, usamos as garantias que ele prevê, como as cláusulas contratuais-tipo dos fornecedores.</p>
+
+<h2>5. Durante quanto tempo guardamos</h2>
+<ul>
+  <li>Dados da conta e da licença: enquanto tiver conta e até 12 meses depois de terminar, para suporte e para evitar abusos (por exemplo repetir o teste).</li>
+  <li>Registos de facturação e pagamentos: o tempo que a lei fiscal exigir, guardados pelo Paddle e por nós quando aplicável.</li>
+  <li>Registos técnicos: até 90 dias.</li>
+</ul>
+<p>Pode pedir a eliminação da conta a qualquer momento (secção 7).</p>
+
+<h2>6. Cookies e armazenamento no navegador</h2>
+<p>O site <b>não usa cookies de publicidade nem de análise de audiências</b>. A página «A minha conta» guarda no seu navegador a sessão de início de sessão (armazenamento local), que é necessária para o serviço funcionar. O pagamento abre a janela do Paddle, que pode usar cookies próprios necessários ao pagamento e à prevenção de fraude, segundo a política do Paddle.</p>
+
+<h2>7. Os seus direitos</h2>
+<p>Pode pedir-nos, a qualquer momento: acesso aos seus dados, correcção, eliminação, limitação do tratamento, portabilidade e oposição ao tratamento baseado em interesse legítimo. Quando o tratamento se basear no consentimento, pode retirá-lo sem afectar o que já foi feito. Escreva para <a href="mailto:optimobsystem@gmail.com">optimobsystem@gmail.com</a>; respondemos no prazo de 1 mês.</p>
+<p>Tem ainda o direito de reclamar à autoridade de protecção de dados: em Angola, a <b>Agência de Protecção de Dados (APD)</b> (Lei n.º 22/11, da Protecção de Dados Pessoais), ou, se vive na União Europeia, a autoridade do seu país (em Portugal, a CNPD, <a href="https://www.cnpd.pt">www.cnpd.pt</a>).</p>
+
+<h2>8. Segurança</h2>
+<p>Usamos ligações cifradas (HTTPS), palavras-passe cifradas, regras de acesso na base de dados para que cada utilizador só aceda aos seus próprios dados, e segredos de serviço guardados fora do código público. Nenhum sistema é totalmente infalível: em caso de violação de dados que o afecte, avisamos as autoridades e, quando a lei o exigir, a si.</p>
+
+<h2>9. Crianças</h2>
+<p>O OptiMOB destina-se a profissionais e não a menores de 16 anos. Não recolhemos dados de menores de forma intencional.</p>
+
+<h2>10. Alterações</h2>
+<p>Podemos actualizar esta política. Indicamos a data da última actualização no topo e, em mudanças relevantes, avisamo-lo.</p>
+
+</main>
+<footer class="foot"><div class="wrap"><nav aria-label="Informação legal">
+  <a href="termos.html">Termos de utilização</a><a href="privacidade.html">Política de privacidade</a><a href="reembolso.html">Política de reembolso</a>
+</nav></div></footer>
+</body>
+</html>

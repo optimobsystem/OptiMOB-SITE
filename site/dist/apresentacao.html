@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apresentação — OptiMOB</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body { font-family: 'Inter', Arial, sans-serif; color: #1B1E1E; }
+section { padding: 128px; background: #F3F1EC; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 104px; font-weight: 700; line-height: 1.05; letter-spacing: -2px; }
+h2 { font-size: 60px; font-weight: 700; line-height: 1.12; letter-spacing: -1px; }
+h3 { font-size: 32px; font-weight: 600; line-height: 1.25; }
+p { font-size: 32px; line-height: 1.4; color: #414947; }
+.olho { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #1F6FC2; }
+.dark { background: #1B1E1E; color: #F3F1EC; }
+.dark p { color: #C3CAC7; }
+.dark .olho { color: #3AA0FF; }
+.coluna { position: absolute; left: 128px; top: 128px; width: 420px; display: flex; flex-direction: column; gap: 32px; }
+.coluna h2 { font-size: 56px; }
+.coluna p { font-size: 28px; }
+.ecra { position: absolute; left: 596px; top: 178px; width: 1196px; height: 725px; object-fit: contain; border-radius: 14px; box-shadow: 0 24px 60px rgba(27, 30, 30, .22); }
+.nota { font-family: 'JetBrains Mono', monospace; font-size: 24px; color: #5B6361; }
+.cartoes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 72px; }
+.cartao { background: #FFFFFF; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; }
+.cartao p { font-size: 28px; }
+.cartao .num { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 600; color: #1F6FC2; }
+.passos { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 88px; }
+.passo { background: #2A2F30; border-radius: 16px; border-top: 6px solid #3AA0FF; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; }
+.passo h3 { color: #F3F1EC; }
+.passo p { font-size: 26px; }
+.passo .num { font-family: 'JetBrains Mono', monospace; font-size: 24px; color: #3AA0FF; }
+.capa-texto { position: absolute; left: 128px; top: 200px; width: 700px; display: flex; flex-direction: column; gap: 40px; }
+.capa-logo { width: 320px; height: 80px; object-fit: contain; align-self: flex-start; }
+.capa-img { position: absolute; left: 790px; top: 118px; width: 1040px; height: 853px; object-fit: contain; }
+.quadro { position: absolute; left: 752px; top: 146px; width: 1040px; height: 787px; object-fit: contain; }
+.anima { animation: aparece .15s linear both; }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+.foto { position: absolute; left: 792px; top: 165px; width: 1000px; height: 750px; object-fit: cover; border-radius: 16px; }
+.lista { display: flex; flex-direction: column; gap: 14px; }
+.lista p { font-size: 28px; }
+table { width: 100%; font-size: 30px; margin-top: 56px; color: #1B1E1E; }
+/*v2*/
+.titulo { position: absolute; left: 128px; top: 128px; width: 1664px; display: flex; flex-direction: column; gap: 20px; }
+.titulo h2 { font-size: 56px; }
+.par { position: absolute; top: 348px; width: 808px; height: 490px; object-fit: contain; border-radius: 12px; box-shadow: 0 18px 46px rgba(27,30,30,.20); }
+.leg { position: absolute; top: 862px; width: 808px; font-size: 26px; }
+.esq { left: 128px; }
+.dir { left: 984px; }
+.folha { position: absolute; left: 692px; top: 146px; width: 1100px; height: 778px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(27,30,30,.18); }
+.orc { position: absolute; left: 912px; top: 146px; width: 880px; height: 754px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(27,30,30,.18); }
+.mapa { position: absolute; left: 128px; top: 330px; width: 1664px; display: flex; gap: 32px; }
+.grupo { width: 392px; height: 560px; display: flex; flex-direction: column; gap: 18px; }
+.grupo h3 { font-size: 30px; color: #1F6FC2; }
+.item { display: flex; align-items: center; gap: 16px; font-size: 26px; }
+
+th{text-align:left;border-bottom:2px solid #bbb;padding:12px} td{border-bottom:1px solid #d5d5d0;padding:18px 12px;vertical-align:top} table{border-collapse:collapse}
+html,body{margin:0;height:100%;overflow:hidden;background:#FFFFFF}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none}
+section.on{display:block;animation:entra .35s ease both}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+#palco{position:absolute;left:0;right:0;top:0;bottom:56px;overflow:hidden;cursor:pointer}
+#tela{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#barra{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;background:#F4F5F2;border-top:1px solid #E1E3DE;color:#596060;font:14px 'JetBrains Mono',monospace}
+#barra button{font:inherit;color:#1B1E1E;background:#FFFFFF;border:1px solid #D5D8D2;height:36px;min-width:44px;padding:0 14px;cursor:pointer;border-radius:10px}
+#barra button:hover{border-color:#3AA0FF}
+#barra button:disabled{opacity:.35;cursor:default}
+#conta{min-width:70px;text-align:center}
+#fio{position:absolute;left:0;top:-1px;height:2px;background:#3AA0FF}
+@media (max-width:700px){
+  #tela{position:static;width:auto;height:100%;transform:none!important}
+  #palco{cursor:default;overflow:auto}
+  section{position:static;width:auto;height:auto;min-height:100%;padding:22px}
+  section *{position:static!important;left:auto!important;top:auto!important}
+  section .coluna,section .titulo,section .capa-texto{width:auto;gap:14px;margin-bottom:18px}
+  section h1{font-size:40px!important}
+  section h2,section .coluna h2,section .titulo h2{font-size:28px;letter-spacing:0;margin-top:0!important}
+  section h3{font-size:20px}
+  section p,section .coluna p,section .cartao p,section .passo p,section .leg,section .item,section .lista p{font-size:16px;width:auto;margin:0 0 6px}
+  section .olho,section .nota{font-size:13px}
+  section img.ecra,section img.par,section img.quadro,section img.foto,section img.folha,section img.orc,section img.capa-img{width:100%;height:auto;margin:0 0 14px;display:block}
+  section img.quadro:not(:last-of-type){display:none}
+  section img.quadro{animation:none}
+  section .capa-logo{width:180px;height:auto}
+  section .mapa,section .passos,section .cartoes{display:grid;grid-template-columns:1fr;width:auto;gap:14px;margin-top:18px}
+  section .grupo{width:auto;height:auto;gap:6px}
+  section .item img{width:24px;height:24px}
+  section .cartao,section .passo{padding:18px;gap:8px}
+}
+
+</style>
+</head>
+<body>
+<div id="palco"><div id="tela">
+<section id="capa" lang="pt" data-transition="fade">
+<img loading="lazy" class="capa-img" src="apresentacao/cozinha.jpg" alt="Cozinha desenhada com o OptiMOB: torre, módulos baixos com gavetas e porta, bancada e armários de parede">
+<div class="capa-texto">
+<img loading="lazy" class="capa-logo" src="apresentacao/logo-escuro.svg" alt="OptiMOB">
+<h1 style="font-size:88px">Do desenho<br>à chapa cortada</h1>
+<p>Móveis paramétricos dentro do SketchUp, com lista de peças, plano de corte, CNC e orçamento.</p>
+<p class="olho">APRESENTAÇÃO PARA MARCENARIAS</p>
+</div>
+</section>
+
+<section id="problema" lang="pt" data-transition="fade">
+<p class="olho">O DIA A DIA DA OFICINA</p>
+<h2 style="margin-top:20px">Isto acontece na sua marcenaria?</h2>
+<div class="cartoes" style="margin-top:120px">
+<div class="cartao" style="padding:64px 40px"><p class="num">01</p><h3>O cliente muda uma medida</h3><p>E é preciso refazer o desenho, as peças e o orçamento.</p></div>
+<div class="cartao" style="padding:64px 40px"><p class="num">02</p><h3>A lista de peças é feita à mão</h3><p>Uma medida mal copiada só se descobre na montagem.</p></div>
+<div class="cartao" style="padding:64px 40px"><p class="num">03</p><h3>Sobra chapa e faltam furos</h3><p>O corte é decidido na bancada e a furação marcada peça a peça.</p></div>
+</div>
+</section>
+
+<section id="fluxo" class="dark" lang="pt" data-transition="fade">
+<p class="olho">UM SÓ MODELO</p>
+<h2 style="margin-top:20px">Do desenho à máquina sem copiar medidas</h2>
+<div class="passos">
+<div class="passo"><p class="num">1</p><h3>Desenhar</h3><p>Escolhe módulos na Biblioteca e coloca-os no SketchUp.</p></div>
+<div class="passo"><p class="num">2</p><h3>Ajustar</h3><p>Muda medidas, portas, gavetas e materiais.</p></div>
+<div class="passo"><p class="num">3</p><h3>Orçamentar</h3><p>Custo, margem, imposto e documento para o cliente.</p></div>
+<div class="passo"><p class="num">4</p><h3>Cortar</h3><p>Lista de peças, fita de bordo e plano de corte.</p></div>
+<div class="passo"><p class="num">5</p><h3>Maquinar</h3><p>Furos e rasgos em G-code ou DXF para o CNC.</p></div>
+</div>
+<p style="margin-top:72px">As peças saem do próprio móvel desenhado. Quando o desenho muda, as listas e o corte mudam com ele.</p>
+</section>
+
+<section id="mapa" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">O QUE VEM NO PLUGIN</p>
+<h2>As ferramentas, todas dentro do SketchUp</h2>
+</div>
+<div class="mapa">
+<div class="grupo">
+<h3>Desenhar</h3>
+<p class="item"><img loading="lazy" src="apresentacao/library.svg" width="44" height="44" alt="" data-alt="decorative">Biblioteca</p>
+<p class="item"><img loading="lazy" src="apresentacao/sketch.svg" width="44" height="44" alt="" data-alt="decorative">Esboço</p>
+<p class="item"><img loading="lazy" src="apresentacao/select.svg" width="44" height="44" alt="" data-alt="decorative">Seleccionar</p>
+<p class="item"><img loading="lazy" src="apresentacao/edit.svg" width="44" height="44" alt="" data-alt="decorative">Editar selecionado</p>
+<p class="item"><img loading="lazy" src="apresentacao/duplicate.svg" width="44" height="44" alt="" data-alt="decorative">Duplicar móvel</p>
+<p class="item"><img loading="lazy" src="apresentacao/import.svg" width="44" height="44" alt="" data-alt="decorative">Importar objecto</p>
+<p class="item"><img loading="lazy" src="apresentacao/convert.svg" width="44" height="44" alt="" data-alt="decorative">Converter e combinar</p>
+</div>
+<div class="grupo">
+<h3>Materiais e ferragens</h3>
+<p class="item"><img loading="lazy" src="apresentacao/materials.svg" width="44" height="44" alt="" data-alt="decorative">Materiais</p>
+<p class="item"><img loading="lazy" src="apresentacao/hardware.svg" width="44" height="44" alt="" data-alt="decorative">Ferragens</p>
+<p class="item"><img loading="lazy" src="apresentacao/bulk_joints.svg" width="44" height="44" alt="" data-alt="decorative">Ligações</p>
+<p class="item"><img loading="lazy" src="apresentacao/machining.svg" width="44" height="44" alt="" data-alt="decorative">Usinagem</p>
+<p class="item"><img loading="lazy" src="apresentacao/cuts.svg" width="44" height="44" alt="" data-alt="decorative">Cortes e formas</p>
+</div>
+<div class="grupo">
+<h3>Cozinha e acabamentos</h3>
+<p class="item"><img loading="lazy" src="apresentacao/countertop.svg" width="44" height="44" alt="" data-alt="decorative">Tampo</p>
+<p class="item"><img loading="lazy" src="apresentacao/straight_panel.svg" width="44" height="44" alt="" data-alt="decorative">Painel recto</p>
+<p class="item"><img loading="lazy" src="apresentacao/new.svg" width="44" height="44" alt="" data-alt="decorative">Painel curvo</p>
+<p class="item"><img loading="lazy" src="apresentacao/new.svg" width="44" height="44" alt="" data-alt="decorative">LED por linha</p>
+</div>
+<div class="grupo">
+<h3>Produção e negócio</h3>
+<p class="item"><img loading="lazy" src="apresentacao/cutlist.svg" width="44" height="44" alt="" data-alt="decorative">Lista de peças</p>
+<p class="item"><img loading="lazy" src="apresentacao/cutplan.svg" width="44" height="44" alt="" data-alt="decorative">Plano de corte</p>
+<p class="item"><img loading="lazy" src="apresentacao/budget.svg" width="44" height="44" alt="" data-alt="decorative">Orçamento</p>
+<p class="item"><img loading="lazy" src="apresentacao/viewer.svg" width="44" height="44" alt="" data-alt="decorative">Exportar para a App</p>
+<p class="item"><img loading="lazy" src="apresentacao/settings.svg" width="44" height="44" alt="" data-alt="decorative">Configurações</p>
+</div>
+</div>
+</section>
+
+<section id="biblioteca" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">BIBLIOTECA</p>
+<h2>145 módulos prontos a usar</h2>
+<p>Baixos, altos, torres, forno, frigorífico, cantos, roupeiro e closet.</p>
+<p>Portas lisas ou com gola, puxadores, pés, lava-loiças e torneiras.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/biblioteca.png" alt="Janela Biblioteca do OptiMOB com 145 módulos e filtros por tipo">
+</section>
+
+<section id="frentes" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">BIBLIOTECA · PORTAS E FRENTES</p>
+<h2>Estilos de porta num clique</h2>
+<p>Lisa, curva, alumínio e vidro, shaker, frisada, com corte de puxador ou com gola.</p>
+<p>Clique no estilo para o aplicar ao móvel seleccionado.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/lib_portas.png" alt="Biblioteca de portas e frentes com os vários estilos">
+</section>
+
+<section id="acessorios" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">BIBLIOTECA · ACESSÓRIOS</p>
+<h2>Puxadores, pés e lava-loiças</h2>
+</div>
+<img loading="lazy" class="par esq" src="apresentacao/lib_pes.png" alt="Biblioteca de pés e puxadores">
+<p class="leg esq">Puxadores e pés reguláveis, ou sem puxador.</p>
+<img loading="lazy" class="par dir" src="apresentacao/lib_loicas.png" alt="Biblioteca de lava-loiças">
+<p class="leg dir">Lava-loiças prontos, ou uma cuba pelas medidas do fornecedor.</p>
+</section>
+
+<section id="esboco" lang="pt" data-transition="fade">
+<div class="coluna" style="width:560px">
+<p class="olho">ESBOÇO</p>
+<h2>Comece pelo espaço</h2>
+<p>Dois cliques e a altura criam a caixa do vão.</p>
+<p>Puxe um guia numa aresta para a dividir antes de pôr os móveis.</p>
+</div>
+<img loading="lazy" class="foto" src="apresentacao/r_esboco.jpg" alt="Caixa azul de esboço com a largura, a profundidade e a altura do espaço">
+</section>
+
+<section id="converter" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">CONVERTER E COMBINAR</p>
+<h2>Aproveite o que já desenhou</h2>
+<p>Converte um móvel desenhado à mão num módulo do OptiMOB.</p>
+<p>Junta vários módulos num só, que estica em conjunto.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/converter.png" alt="Janela Converter e combinar com três módulos a juntar num só">
+</section>
+
+<section id="seleccionar" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">SELECCIONAR</p>
+<h2>Trabalhe dentro do móvel</h2>
+<p>Clique num vão e acrescente prateleiras ou divisórias.</p>
+<p>Escolha peças e componentes, estique-os e pinte materiais e fita de bordo.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/seleccionar.png" alt="Painel Seleccionar com um vão escolhido e os botões para acrescentar prateleira ou divisória">
+</section>
+
+<section id="editar" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">PARAMÉTRICO</p>
+<h2>Mude a medida, o móvel refaz-se</h2>
+<p>Largura, altura, portas, gavetas, prateleiras, rodapé e pés.</p>
+<p>Clique na porta ou na gaveta do esquema para ir ao parâmetro. Guarde os padrões da sua oficina.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/editar.png" alt="Janela Editar selecionado com o esquema de frente e lado de um módulo de gavetas e os campos de medidas">
+</section>
+
+<section id="parametros" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">PARÂMETROS</p>
+<h2>Tudo arrumado por assunto, com pesquisa</h2>
+</div>
+<img loading="lazy" class="par esq" src="apresentacao/ed_mapa.png" alt="Mapa de todos os parâmetros do móvel por secção">
+<p class="leg esq">Medidas, estrutura, rodapé, portas, gavetas e mais.</p>
+<img loading="lazy" class="par dir" src="apresentacao/ed_led.png" alt="Parâmetros de iluminação LED do móvel">
+<p class="leg dir">Exemplo: ligar LED nas peças do móvel.</p>
+</section>
+
+<section id="abrir" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">APRESENTAR AO CLIENTE</p>
+<h2>Portas e gavetas abrem no modelo</h2>
+<p>O cliente vê o interior antes de o móvel existir.</p>
+<p>Basta clicar na porta ou na gaveta dentro do SketchUp.</p>
+</div>
+<img loading="lazy" class="quadro" src="apresentacao/abrir0.jpg" alt="A cozinha a abrir portas e gavetas, passo a passo">
+<img loading="lazy" class="quadro anima" style="animation-delay:1.15s" src="apresentacao/abrir1.jpg" alt="" data-alt="decorative">
+<img loading="lazy" class="quadro anima" style="animation-delay:1.50s" src="apresentacao/abrir2.jpg" alt="" data-alt="decorative">
+<img loading="lazy" class="quadro anima" style="animation-delay:1.85s" src="apresentacao/abrir3.jpg" alt="" data-alt="decorative">
+<img loading="lazy" class="quadro anima" style="animation-delay:2.20s" src="apresentacao/abrir4.jpg" alt="" data-alt="decorative">
+<img loading="lazy" class="quadro anima" style="animation-delay:2.55s" src="apresentacao/abrir5.jpg" alt="" data-alt="decorative">
+<img loading="lazy" class="quadro anima" style="animation-delay:2.90s" src="apresentacao/abrir6.jpg" alt="" data-alt="decorative">
+<img loading="lazy" class="quadro anima" style="animation-delay:3.25s" src="apresentacao/abrir7.jpg" alt="" data-alt="decorative">
+</section>
+
+<section id="materiais" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">MATERIAIS</p>
+<h2>As suas chapas, com o seu preço</h2>
+</div>
+<img loading="lazy" class="par esq" src="apresentacao/materiais.png" alt="Biblioteca de materiais com cores e texturas">
+<p class="leg esq">Cores e texturas, filtradas por tipo de chapa.</p>
+<img loading="lazy" class="par dir" src="apresentacao/mat_editar.png" alt="Editor de um material com tipo de chapa, textura e preço por espessura">
+<p class="leg dir">Tipo, veio, medidas da chapa e preço por espessura (valores de exemplo).</p>
+</section>
+
+<section id="catalogo" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">FERRAGENS</p>
+<h2>Catálogo de ferragens</h2>
+<p>Dobradiças, corrediças, minifix, cavilhas, lamelas, Clamex, suportes, puxadores e pés.</p>
+<p>A estrela define o padrão da sua oficina.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/ferragens.png" alt="Janela Ferragens com os tipos de ferragem e vários modelos de dobradiça">
+</section>
+
+<section id="ferragens" lang="pt" data-transition="fade">
+<div class="coluna" style="width:560px">
+<p class="olho">FERRAGENS</p>
+<h2>As ferragens vão com o móvel</h2>
+<div class="lista">
+<p><b>Dobradiças</b> na porta e na lateral</p>
+<p><b>Corrediças</b> em cada gaveta</p>
+<p><b>Puxadores, pés e suportes</b> de prateleira</p>
+<p><b>Minifix e cavilha</b> nas ligações</p>
+</div>
+<p>Os furos entram nas peças e seguem para a lista, o desenho e a máquina.</p>
+</div>
+<img loading="lazy" class="foto" src="apresentacao/gavetas.jpg" alt="Gavetas abertas com corrediças telescópicas e porta com puxador">
+</section>
+
+<section id="ligacoes" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">LIGAÇÕES E USINAGEM</p>
+<h2>A furação sai calculada</h2>
+</div>
+<img loading="lazy" class="par esq" src="apresentacao/ligacoes.png" alt="Janela Ligações com os módulos a ligar">
+<p class="leg esq">Ligações em vários móveis de uma vez, automáticas ou à mão.</p>
+<img loading="lazy" class="par dir" src="apresentacao/usinagem.png" alt="Janela Usinagem com o resumo dos furos por operação e por peça">
+<p class="leg dir">Resumo dos furos por móvel e operações de cada peça.</p>
+</section>
+
+<section id="tampo" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">TAMPOS DE PEDRA</p>
+<h2>O tampo desenha-se por cima dos móveis</h2>
+</div>
+<img loading="lazy" class="par esq" src="apresentacao/tampo.png" alt="Janela Tampo com medidas, pedra, perfil de borda e cascata">
+<p class="leg esq">Reta, L ou U: pedra, borda, cascata, cuba, torneira e placa.</p>
+<img loading="lazy" class="par dir" src="apresentacao/r_tampo.jpg" alt="Cozinha com o tampo de pedra e o rodatampo">
+<p class="leg dir">O resultado no modelo.</p>
+</section>
+
+<section id="led" lang="pt" data-transition="fade">
+<div class="coluna" style="width:560px">
+<p class="olho">ILUMINAÇÃO LED</p>
+<h2>LED a partir de uma linha</h2>
+<p>Desenhe uma linha ou um arco: o perfil e a luz seguem-na.</p>
+<p>O rasgo abre nas peças por onde a linha passa.</p>
+<p>Luz quente, neutra ou fria.</p>
+</div>
+<img loading="lazy" class="foto" src="apresentacao/r_led.jpg" alt="Cozinha com LED por baixo dos armários superiores">
+</section>
+
+<section id="paineis" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">PAINÉIS</p>
+<h2>Painéis rectos e curvos sobre uma linha</h2>
+</div>
+<img loading="lazy" class="par esq" style="width:808px;height:490px" src="apresentacao/r_curvo.jpg" alt="Painel curvo dividido em várias partes">
+<p class="leg esq">Numa curva, dividido pela largura que quiser.</p>
+<img loading="lazy" class="par dir" src="apresentacao/r_paineis.jpg" alt="Painéis rectos a acompanhar uma linha com cantos">
+<p class="leg dir">Numa linha com cantos, um painel por troço.</p>
+</section>
+
+<section id="mais" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">TRABALHOS ESPECIAIS</p>
+<h2>Para o que sai do normal</h2>
+</div>
+<div class="cartoes" style="position:absolute;left:128px;top:370px;width:1664px;margin:0">
+<div class="cartao"><h3>Contornar um pilar</h3><p>O móvel adapta-se a um pilar e leva as peças de fecho.</p></div>
+<div class="cartao"><h3>Cortes e formas</h3><p>Recortes em peças para vigas, rodapés e tubagens.</p></div>
+<div class="cartao"><h3>Painéis de parede</h3><p>Cantos interiores e exteriores, com vários encontros.</p></div>
+<div class="cartao"><h3>Importar objectos</h3><p>Traga os seus puxadores, pés e acessórios em SketchUp.</p></div>
+<div class="cartao"><h3>Ranhuras do fundo</h3><p>Rebaixos do fundo nas laterais, na base e no tampo.</p></div>
+<div class="cartao"><h3>Peças soltas</h3><p>Prateleiras, divisórias, vidro e varão, onde fizerem falta.</p></div>
+</div>
+</section>
+
+<section id="pecas" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">LISTA DE PEÇAS</p>
+<h2>Cada peça com a sua medida real</h2>
+<p>Comprimento, largura, espessura, medida de corte, material, fita de bordo e furação.</p>
+<p>Exporta para Excel, CSV e PDF.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/pecas.png" alt="Lista de peças com quantidades, medidas, material, fita e usinagens">
+</section>
+
+<section id="fita" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">FITA E OUTROS COMPONENTES</p>
+<h2>Nada fica fora da lista</h2>
+</div>
+<img loading="lazy" class="par esq" src="apresentacao/fita.png" alt="Separador Fita de bordo com os metros por material">
+<p class="leg esq">Metros de fita de bordo por material.</p>
+<img loading="lazy" class="par dir" src="apresentacao/producao_outros.png" alt="Separador Outros com perfis e pedra">
+<p class="leg dir">Perfis de gola, tampo e rodatampo à parte das chapas.</p>
+</section>
+
+<section id="corte" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">PLANO DE CORTE</p>
+<h2>As chapas já arrumadas</h2>
+<p>Conta com a folga da serra, o refilo, o veio e a fita de bordo.</p>
+<p>Numera os cortes, mostra o aproveitamento e deixa arrastar peças entre chapas.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/corte.png" alt="Plano de corte de uma chapa de MDF Carvalho de 18 mm com as peças colocadas e os cortes numerados">
+</section>
+
+<section id="cnc" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">CNC · BETA</p>
+<h2>Simule antes de cortar</h2>
+<p>Gera G-code e DXF para a fresadora, com biblioteca de ferramentas e editor de pós-processador.</p>
+<p>O simulador verifica o percurso, a profundidade e os limites da chapa.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/simulador.png" alt="Simulador de G-code em 3D com o percurso da fresa e a lista de verificações">
+</section>
+
+<section id="maquina" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">MÁQUINA CNC · BETA</p>
+<h2>Configure a sua máquina</h2>
+</div>
+<img loading="lazy" class="par esq" src="apresentacao/cnc.png" alt="Janela Máquina CNC com o perfil da máquina e a pré-visualização da chapa">
+<p class="leg esq">Controlador, troca de ferramenta, zeros e pré-visualização.</p>
+<img loading="lazy" class="par dir" src="apresentacao/ferramentas.png" alt="Biblioteca de ferramentas CNC com fresas e brocas">
+<p class="leg dir">Fresas e brocas, com rotação e avanço por material.</p>
+</section>
+
+<section id="pos" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">PÓS-PROCESSADOR E DXF · BETA</p>
+<h2>Para o controlador que tem</h2>
+</div>
+<img loading="lazy" class="par esq" src="apresentacao/pos2.png" alt="Editor de pós-processadores com os de origem e a pré-visualização do programa">
+<p class="leg esq">NCStudio, DSP, Syntec, Mach3/4, Fanuc e GRBL; duplique e ajuste.</p>
+<img loading="lazy" class="par dir" src="apresentacao/dxf.png" alt="Exportação DXF com os nomes das camadas">
+<p class="leg dir">DXF para o seu programa de CAM, com as camadas que escolher.</p>
+</section>
+
+<section id="desenhos" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">DESENHOS TÉCNICOS</p>
+<h2>Desenhos com cotas, prontos a imprimir</h2>
+<p>Vistas de frente, lado, planta e isométrica, do conjunto e de cada módulo.</p>
+<p>Há também uma janela para cotar, anotar e exportar.</p>
+</div>
+<img loading="lazy" class="folha" src="apresentacao/pdf_desenhos.png" alt="Folha de desenho técnico de uma cozinha com cotas e isométrica">
+</section>
+
+<section id="montagem" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">PLANO DE MONTAGEM</p>
+<h2>Quem monta vê onde vai cada peça</h2>
+<p>Vista explodida de cada módulo, com as peças numeradas.</p>
+<p>Lista de painéis a acompanhar.</p>
+</div>
+<img loading="lazy" class="folha" src="apresentacao/pdf_montagem.png" alt="Página do plano de montagem com o módulo montado e a vista explodida">
+</section>
+
+<section id="etiquetas" lang="pt" data-transition="fade">
+<div class="coluna" style="width:560px">
+<p class="olho">ETIQUETAS</p>
+<h2>Cada peça identificada</h2>
+<p>Código do móvel e da peça, medidas, material e fita.</p>
+<p>Código QR em cada etiqueta.</p>
+</div>
+<img loading="lazy" class="foto" src="apresentacao/pdf_etiquetas.png" alt="Folha de etiquetas de peças com código QR">
+</section>
+
+<section id="orcamento" lang="pt" data-transition="fade">
+<div class="coluna" style="width:560px">
+<p class="olho">ORÇAMENTO</p>
+<h2>O preço sai do próprio desenho</h2>
+<p>Chapas, fita, ferragens, mão-de-obra, margem e IVA.</p>
+<p>Documento para o cliente em PDF ou HTML, com o nome da sua empresa.</p>
+<p class="nota">Exemplo com valores inventados.</p>
+</div>
+<img loading="lazy" class="orc" src="apresentacao/pdf_orcamento.png" alt="Orçamento para o cliente com a lista de móveis, subtotal, IVA e total">
+</section>
+
+<section id="compras" lang="pt" data-transition="fade">
+<div class="titulo">
+<p class="olho">COMPRAS</p>
+<h2>Saiba o que encomendar</h2>
+</div>
+<img loading="lazy" class="par esq" src="apresentacao/compras.png" alt="Lista de compras com chapas, fita e ferragens">
+<p class="leg esq">Chapas inteiras, fita e ferragens a comprar.</p>
+<img loading="lazy" class="par dir" src="apresentacao/cotacao.png" alt="Pedido de cotação com fornecedores por artigo">
+<p class="leg dir">Pedido de cotação, com o fornecedor de cada artigo.</p>
+</section>
+
+<section id="precos" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">PREÇOS</p>
+<h2>As suas contas, a sua moeda</h2>
+<p>Moeda, margem, custos indirectos e IVA.</p>
+<p>Mão-de-obra por peça, furo, móvel e ferragem.</p>
+<p><span class="nota">Valores de exemplo.</span></p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/precos.png" alt="Janela Preços com os preços gerais, a mão-de-obra e as chapas">
+</section>
+
+<section id="oficina" lang="pt" data-transition="fade">
+<div class="coluna">
+<p class="olho">AO SEU JEITO</p>
+<h2>Ajuste à sua oficina</h2>
+<p>Padrões de móveis e ferragens, dados e logotipo da empresa.</p>
+<p>Modo claro ou escuro e tamanho do texto.</p>
+<p>Português, inglês, espanhol, francês e mais cinco línguas.</p>
+</div>
+<img loading="lazy" class="ecra" src="apresentacao/config.png" alt="Janela Configurações com a aparência e as secções de opções">
+</section>
+
+</div></div>
+<div id="barra"><div id="fio"></div><button type="button" id="antes" aria-label="Diapositivo anterior">‹</button><span id="conta" aria-live="polite"></span><button type="button" id="depois" aria-label="Diapositivo seguinte">›</button><button type="button" id="cheio">Ecrã inteiro</button></div>
+<script>
+(function () {
+  var telas = [].slice.call(document.querySelectorAll('section')), n = 0;
+  var palco = document.getElementById('palco'), tela = document.getElementById('tela');
+  var antes = document.getElementById('antes'), depois = document.getElementById('depois');
+  var estreito = matchMedia('(max-width:700px)');
+  function medir() {
+    if (estreito.matches) { tela.style.transform = 'none'; return; }
+    var k = Math.min(palco.clientWidth / 1920, palco.clientHeight / 1080);
+    tela.style.transform = 'translate(' + (palco.clientWidth - 1920 * k) / 2 + 'px,' + (palco.clientHeight - 1080 * k) / 2 + 'px) scale(' + k + ')';
+  }
+  function ir(i) {
+    n = Math.max(0, Math.min(telas.length - 1, i));
+    telas.forEach(function (s, j) { s.classList.toggle('on', j === n); });
+    var prox = telas[n + 1];
+    if (prox) [].forEach.call(prox.querySelectorAll('img'), function (m) { m.loading = 'eager'; new Image().src = m.src; });
+    document.getElementById('conta').textContent = (n + 1) + ' / ' + telas.length;
+    document.getElementById('fio').style.width = (100 * (n + 1) / telas.length) + '%';
+    antes.disabled = n === 0; depois.disabled = n === telas.length - 1;
+    palco.scrollTop = 0;
+  }
+  antes.onclick = function () { ir(n - 1); };
+  depois.onclick = function () { ir(n + 1); };
+  var cheio = document.getElementById('cheio');
+  if (!document.documentElement.requestFullscreen) cheio.hidden = true;
+  cheio.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); };
+  palco.addEventListener('click', function (e) { if (!estreito.matches) ir(n + (e.clientX < palco.clientWidth * 0.25 ? -1 : 1)); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') ir(n + 1);
+    else if (k === 'ArrowLeft' || k === 'PageUp') ir(n - 1);
+    else if (k === 'Home') ir(0);
+    else if (k === 'End') ir(telas.length - 1);
+    else if (k === 'f' || k === 'F') cheio.click();
+    else return;
+    e.preventDefault();
+  });
+  var x = null;
+  palco.addEventListener('touchstart', function (e) { x = e.touches[0].clientX; }, { passive: true });
+  palco.addEventListener('touchend', function (e) { if (x === null) return; var d = e.changedTouches[0].clientX - x; x = null; if (Math.abs(d) > 60) ir(n + (d < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener('resize', medir);
+  medir(); ir(0);
+})();
+
+</script>
+</body>
+</html>
