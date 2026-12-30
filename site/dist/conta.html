@@ -542,7 +542,7 @@ table.t tr:last-child>*{border-bottom:0}
 
   // ---------- arranque ----------
   load();
-  if (!fromEmail()) { if (mem) enter(); else show('login'); }
+  if (!fromEmail()) { if (mem) enter(); else { show('login'); if (/[?&]criar\b/.test(location.search)) tab(true); } }
 })();
 </script>
 </body>
