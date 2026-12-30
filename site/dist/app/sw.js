@@ -14,17 +14,17 @@
  * utilizador clicar em "Atualizar" no aviso do app (mensagem SKIP_WAITING) —
  * assim ninguém perde um modelo aberto a meio por um reload surpresa.
  */
-const VERSION = "df70f226a5"
+const VERSION = "2caafabebf"
 const CACHE = 'optimob-' + VERSION
 const PRECACHE = [
-  "./assets/html2canvas-D7ogepmq.js",
-  "./assets/index.es-Dwkt7-j3.js",
-  "./assets/main-w1hr3O4k.js",
-  "./assets/pdfBrand-Bb6WFspD.css",
-  "./assets/pdfBrand-HqLmhpAZ.js",
+  "./assets/html2canvas-CE45nNiK.js",
+  "./assets/index.es-CEOJhYCe.js",
+  "./assets/main-CAWvf789.js",
+  "./assets/pdfBrand-DXV219pS.js",
+  "./assets/pdfBrand-k3PmZFBB.css",
   "./assets/purify.es-7fJ1DZ6H.js",
   "./assets/report-BMD4B06x.css",
-  "./assets/report-DicsU_P8.js",
+  "./assets/report-C_W_3vpz.js",
   "./favicon.svg",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",

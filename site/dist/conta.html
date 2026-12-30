@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A minha conta — OptiMOB</title>
+<meta name="description" content="A sua conta OptiMOB: plano, postos e descarga do plugin.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyLjAiIGZpbGw9IiMxQjFFMUUiLz48Y2lyY2xlIGN4PSI1MC4wIiBjeT0iNDAuMCIgcj0iMjcuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRUVGMEVBIiBzdHJva2Utd2lkdGg9IjcuOCIvPjxyZWN0IHg9IjQ1LjcxIiB5PSIzNS43MSIgd2lkdGg9IjguNTgiIGhlaWdodD0iOC41OCIgZmlsbD0iIzNBQTBGRiIvPjxyZWN0IHg9IjIwLjAiIHk9IjgxLjUiIHdpZHRoPSI0Ny4wIiBoZWlnaHQ9IjUuMCIgZmlsbD0iIzNBQTBGRiIvPjxyZWN0IHg9IjIwLjAiIHk9Ijc4LjU0IiB3aWR0aD0iNS4wIiBoZWlnaHQ9IjEwLjkyIiBmaWxsPSIjM0FBMEZGIi8+PHJlY3QgeD0iNjcuMCIgeT0iNzcuNSIgd2lkdGg9IjEzLjAiIGhlaWdodD0iMTMuMCIgZmlsbD0iIzNBQTBGRiIvPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --graphite:#1B1E1E;--carbon:#111313;--steel:#2A2F30;--ash:#8A918F;--bone:#1B1E1E;--blue:#3AA0FF;
+  --grid:rgba(238,240,234,.045);--err:#FF7A66;--ok:#6FD3A0;--warn:#EF9F27;
+  --display:"Inter","Inter Display",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--graphite);color:var(--bone);font-family:var(--display);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px}
+svg{display:block}
+a{color:inherit}
+p{margin:0}
+.mono{font-family:var(--mono)}
+.blue{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){.wrap{padding-left:32px;padding-right:32px}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,4.4vw,3.2rem)}
+h2{font-size:1.25rem;letter-spacing:-.02em}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blue);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.sq{display:inline-block;width:8px;height:8px;background:var(--blue)}
+.lead{color:var(--ash);margin-top:14px;max-width:56ch}
+
+.btn{font:600 .9rem/1 var(--display);text-decoration:none;padding:12px 18px;border:1px solid var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;white-space:nowrap;background:transparent;color:var(--bone);border-radius:0}
+.btn-solid{background:var(--blue);color:var(--graphite)}
+.btn-solid:hover{background:var(--bone);border-color:var(--bone)}
+.btn-ghost{border-color:var(--steel)}
+.btn-ghost:hover{border-color:var(--bone)}
+.btn-sm{padding:8px 12px;font-size:.8rem}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-solid:disabled:hover{background:var(--blue);border-color:var(--blue)}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(17,19,19,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--steel)}
+.nav-in{display:flex;align-items:center;gap:20px;height:64px}
+.nav-logo{width:118px;flex:none}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:16px;min-width:0}
+.who{font-size:.74rem;letter-spacing:.06em;color:var(--ash);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:560px){.who{display:none}}
+
+main{padding-block:64px 96px}
+.card{border:1px solid var(--steel);background:var(--carbon);padding:28px}
+.card+.card{margin-top:20px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.k{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--steel)}
+.grid>div{padding:16px 18px;border-right:1px solid var(--steel)}
+.grid>div:last-child{border-right:0}
+.grid b{display:block;font-size:1.5rem;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div{border-right:0;border-bottom:1px solid var(--steel)}.grid>div:last-child{border-bottom:0}}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--steel);padding:5px 10px}
+.chip i{width:6px;height:6px;background:var(--ash)}
+.chip.ok{color:var(--ok);border-color:rgba(111,211,160,.4)}.chip.ok i{background:var(--ok)}
+.chip.warn{color:var(--warn);border-color:rgba(239,159,39,.45)}.chip.warn i{background:var(--warn)}
+.chip.bad{color:var(--err);border-color:rgba(255,122,102,.45)}.chip.bad i{background:var(--err)}
+.note{margin-top:16px;padding:12px 14px;border:1px solid var(--steel);font-size:.9rem;color:var(--ash)}
+.note.bad{border-color:rgba(255,122,102,.45);color:var(--err)}
+.note.warn{border-color:rgba(239,159,39,.45);color:var(--warn)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--steel)}
+.rows li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--steel)}
+.rows .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .sub{font-size:.76rem;color:var(--ash);letter-spacing:.04em}
+.empty{color:var(--ash);padding:14px 0;border-top:1px solid var(--steel)}
+.steps{margin:18px 0 0;padding-left:20px;color:var(--ash);font-size:.92rem}
+.steps li{margin:4px 0}.steps b{color:var(--bone);font-weight:500}
+
+/* entrar / criar conta */
+.auth{max-width:440px;margin:0 auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--steel);margin-bottom:22px}
+.tabs button{font:600 .85rem var(--display);padding:12px;background:transparent;color:var(--ash);border:0;cursor:pointer;border-radius:0}
+.tabs button+button{border-left:1px solid var(--steel)}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--graphite)}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.f label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.f input{font:500 1rem var(--display);color:var(--bone);background:var(--graphite);border:1px solid var(--steel);padding:12px 14px;outline:0;border-radius:0;width:100%}
+.f input:focus{border-color:var(--blue)}
+.f input::placeholder{color:#5d6462}
+.link{background:none;border:0;color:var(--blue);font:inherit;font-size:.86rem;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.msg{min-height:1.5em;margin-top:14px;font-size:.84rem}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.foot{border-top:1px solid var(--steel);padding:28px 0 48px;color:var(--ash);font-size:.84rem}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* tema claro */
+:root{--graphite:#FFFFFF;--carbon:#F4F5F2;--steel:#E1E3DE;--ash:#596060;--bone:#1B1E1E;--blue:#1470CC;
+  --blue-a:rgba(20,112,204,.08);--grid:rgba(27,30,30,.035);--grid-b:rgba(20,112,204,.06);--err:#C2361F;--ok:#1E7F55;--warn:#9A5B00;color-scheme:light}
+.nav{background:rgba(255,255,255,.92)}
+.legal p,.legal li,table.t th,table.t td{color:#3A403F}
+.btn,.legal a.btn,header a{border-radius:12px}
+table.t{border-collapse:separate;border-spacing:0;border:1px solid var(--steel);border-radius:14px;overflow:hidden}
+table.t th,table.t td{border-width:0 1px 1px 0}
+table.t tr>*:last-child{border-right:0}
+table.t tr:last-child>*{border-bottom:0}
+
+/* cantos arredondados */
+.btn,.f input,.note,.chip{border-radius:12px}
+.card,.grid,.tabs{border-radius:16px}
+.tabs{overflow:hidden}
+.btn-solid,.tabs button[aria-selected=true]{color:#fff}
+.btn-solid:hover{color:#fff;background:#0F5CA8;border-color:#0F5CA8}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="https://optimobsystem.com/" aria-label="OptiMOB — início"><svg role="img" aria-label="OptiMOB" xmlns="http://www.w3.org/2000/svg" viewBox="90 -0 8132 2030"><path fill="#1B1E1E" d="M767.0 1584.0C1162.0 1584.0 1444.0 1263.0 1444.0 816.0C1444.0 367.0 1162.0 46.0 767.0 46.0C372.0 46.0 90.0 367.0 90.0 816.0C90.0 1263.0 372.0 1584.0 767.0 1584.0ZM767.0 1416.0C496.0 1416.0 270.0 1202.0 270.0 816.0C270.0 428.0 496.0 214.0 767.0 214.0C1037.0 214.0 1264.0 428.0 1264.0 816.0C1264.0 1202.0 1037.0 1416.0 767.0 1416.0Z"/>
+<path fill="#1B1E1E" d="M1628.0 1978.0H1798.0V1400.0H1800.0C1876.0 1522.0 1993.0 1580.0 2130.0 1580.0C2405.0 1580.0 2588.0 1357.0 2588.0 1032.0C2588.0 706.0 2405.0 484.0 2130.0 484.0C1993.0 484.0 1864.0 542.0 1796.0 660.0H1794.0V504.0H1628.0ZM2104.0 1427.0C1908.0 1427.0 1784.0 1271.0 1784.0 1032.0C1784.0 793.0 1908.0 636.0 2104.0 636.0C2287.0 636.0 2416.0 773.0 2416.0 1032.0C2416.0 1291.0 2287.0 1427.0 2104.0 1427.0Z"/>
+<path fill="#1B1E1E" d="M3205.0 504.0H2991.0V216.0H2821.0V504.0H2633.0V650.0H2821.0V1322.0C2821.0 1481.0 2910.0 1560.0 3091.0 1560.0H3205.0V1414.0H3107.0C3020.0 1414.0 2991.0 1386.0 2991.0 1304.0V650.0H3205.0Z"/>
+<path fill="#1B1E1E" d="M3359.0 1560.0H3529.0V504.0H3359.0Z"/>
+<path fill="#3AA0FF" d="M3790.0 1560.0H4092.0V852.0C4092.0 753.0 4087.0 586.0 4083.0 428.0C4134.0 595.0 4184.0 760.0 4215.0 852.0L4470.0 1560.0H4720.0L4972.0 852.0C5004.0 757.0 5056.0 581.0 5107.0 407.0C5103.0 571.0 5097.0 748.0 5097.0 852.0V1560.0H5398.0V70.0H4949.0L4706.0 764.0C4679.0 852.0 4632.0 1009.0 4596.0 1137.0C4560.0 1009.0 4513.0 852.0 4485.0 764.0L4239.0 70.0H3790.0Z"/>
+<path fill="#3AA0FF" d="M6236.0 1584.0C6637.0 1584.0 6939.0 1290.0 6939.0 816.0C6939.0 341.0 6637.0 46.0 6236.0 46.0C5835.0 46.0 5534.0 341.0 5534.0 816.0C5534.0 1288.0 5835.0 1584.0 6236.0 1584.0ZM6236.0 1312.0C6006.0 1312.0 5844.0 1132.0 5844.0 816.0C5844.0 498.0 6006.0 318.0 6236.0 318.0C6466.0 318.0 6629.0 498.0 6629.0 816.0C6629.0 1132.0 6466.0 1312.0 6236.0 1312.0Z"/>
+<path fill="#3AA0FF" d="M7069.0 1560.0H7700.0C8039.0 1560.0 8222.0 1389.0 8222.0 1140.0C8222.0 928.0 8082.0 800.0 7900.0 783.0V781.0C8064.0 740.0 8167.0 625.0 8167.0 453.0C8167.0 224.0 7987.0 70.0 7666.0 70.0H7069.0ZM7370.0 1318.0V921.0H7662.0C7817.0 921.0 7908.0 999.0 7908.0 1123.0C7908.0 1247.0 7815.0 1318.0 7657.0 1318.0ZM7370.0 689.0V312.0H7643.0C7778.0 312.0 7861.0 385.0 7861.0 501.0C7861.0 616.0 7778.0 689.0 7643.0 689.0Z"/>
+<rect fill="#3AA0FF" x="3348.8" y="79.6" width="190.4" height="190.4"/></svg></a>
+    <div class="nav-right">
+      <span class="who mono" id="who"></span>
+      <button class="btn btn-ghost btn-sm" id="out" hidden>Terminar sessão</button>
+      <a class="btn btn-ghost btn-sm" href="https://optimobsystem.com/">Voltar ao site</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ENTRAR / CRIAR CONTA -->
+  <section id="v-login" class="auth" hidden>
+    <p class="eyebrow mono"><i class="sq"></i>A minha conta</p>
+    <h1>Entre na sua conta.</h1>
+    <p class="lead">A mesma conta do plugin. Se ainda não tem, crie-a: os primeiros 7 dias são grátis.</p>
+    <div style="height:28px"></div>
+    <div class="tabs" role="tablist" aria-label="Entrar ou criar conta">
+      <button type="button" role="tab" id="t-in" aria-selected="true">Entrar</button>
+      <button type="button" role="tab" id="t-up" aria-selected="false">Criar conta</button>
+    </div>
+
+    <form id="f-in" novalidate>
+      <div class="f"><label for="in-email">Email</label><input id="in-email" type="email" autocomplete="username" placeholder="nome@oficina.com" required></div>
+      <div class="f"><label for="in-pw">Palavra-passe</label><input id="in-pw" type="password" autocomplete="current-password" required></div>
+      <div class="row2"><span></span><button type="button" class="link" id="forgot">Esqueci a palavra-passe</button></div>
+      <button type="submit" class="btn btn-solid" style="width:100%">Entrar</button>
+    </form>
+
+    <form id="f-up" novalidate hidden>
+      <p class="hp" aria-hidden="true"><label>Não preencher <input id="up-bot" tabindex="-1" autocomplete="off"></label></p>
+      <div class="f"><label for="up-name">Nome</label><input id="up-name" type="text" autocomplete="name" placeholder="O seu nome"></div>
+      <div class="f"><label for="up-email">Email</label><input id="up-email" type="email" autocomplete="email" placeholder="nome@oficina.com" required></div>
+      <div class="f"><label for="up-pw">Palavra-passe</label><input id="up-pw" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required></div>
+      <button type="submit" class="btn btn-solid" style="width:100%">Criar conta</button>
+    </form>
+
+    <form id="f-new" novalidate hidden>
+      <div class="f"><label for="new-pw">Nova palavra-passe</label><input id="new-pw" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required></div>
+      <button type="submit" class="btn btn-solid" style="width:100%">Guardar a palavra-passe</button>
+    </form>
+
+    <p class="msg mono" id="auth-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- A CONTA -->
+  <section id="v-conta" hidden>
+    <p class="eyebrow mono"><i class="sq"></i>A minha conta</p>
+    <h1 id="hello">Olá.</h1>
+    <p class="lead">O seu plano, os computadores com o plugin e a descarga da versão mais recente.</p>
+    <div style="height:32px"></div>
+
+    <article class="card" aria-labelledby="h-plano">
+      <div class="card-h"><h2 id="h-plano">Plano</h2><span class="chip" id="chip"><i></i><span id="chip-t">—</span></span></div>
+      <div class="grid">
+        <div><span class="k mono">Plano</span><b id="p-nome">—</b></div>
+        <div><span class="k mono">Válido até</span><b id="p-ate">—</b></div>
+        <div><span class="k mono">Postos em uso</span><b id="p-postos">—</b></div>
+      </div>
+      <p class="note" id="p-note" hidden></p>
+      <div id="buy" style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-solid" type="button" data-buy="profissional">Profissional · 249 $/ano</button>
+        <button class="btn btn-ghost" type="button" data-buy="equipa">Equipa · 599 $/ano</button>
+        <span class="k mono" id="buy-note"></span>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="h-postos">
+      <div class="card-h"><h2 id="h-postos">Computadores (postos)</h2></div>
+      <ul class="rows" id="postos"></ul>
+      <p class="empty" id="postos-vazio" hidden>Ainda nenhum computador usa esta conta.</p>
+      <p class="note" style="margin-top:14px">Trocou de computador? Liberte o antigo aqui, ou use «Terminar sessão» no plugin (Extensões › OptiMOB › Conta).</p>
+    </article>
+
+    <article class="card" aria-labelledby="h-plugin">
+      <div class="card-h"><h2 id="h-plugin">Plugin para o SketchUp</h2><span class="k mono" id="v-versao">—</span></div>
+      <p id="v-notas" style="color:var(--ash);margin-bottom:18px" hidden></p>
+      <button class="btn btn-solid" id="dl">Descarregar o plugin</button>
+      <p class="msg mono" id="dl-msg" role="status" aria-live="polite"></p>
+      <ol class="steps">
+        <li>No SketchUp: <b>Extensões › Gestor de extensões › Instalar extensão…</b></li>
+        <li>Escolha o ficheiro <b>.rbz</b> descarregado.</li>
+        <li>Reinicie o SketchUp e entre com este email e palavra-passe.</li>
+      </ol>
+    </article>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><nav aria-label="Informação legal">
+  <a href="termos.html">Termos de utilização</a><a href="privacidade.html">Política de privacidade</a><a href="reembolso.html">Política de reembolso</a>
+</nav></div></footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- configuração ----------
+  // Chave PÚBLICA (publishable) do projecto «OPTIMOB PLUGIN»: só deixa o que as regras de segurança permitem (cada cliente vê a sua licença e os seus postos).
+  var SUPABASE_URL = 'https://lepnaxqsgkgaumvqqwoq.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_xaU5dO4l6tpXDJLmGwRVEg_eE8Ieb6H';
+  // Pagamento (Paddle). Preencher com os valores do painel do Paddle: o «client-side token» (começa por test_ no sandbox e live_ na conta real; é público)
+  // e os identificadores dos dois preços anuais («pri_...»). Com o token vazio os botões de compra ficam desligados.
+  // Os mesmos preços têm de estar na tabela public.precos do Supabase (ver supabase/schema.sql), senão a licença não se activa.
+  var PADDLE = { env: 'production', token: '', prices: { profissional: '', equipa: '' } };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var PLANS = { teste: 'Teste', profissional: 'Profissional', equipa: 'Equipa' };
+  var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* sem armazenamento: a sessão vale só nesta página */ } }, del: function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* idem */ } } };
+  var BACK = '?redirect_to=' + encodeURIComponent('https://optimobsystem.com/conta.html');
+  var mem = null;     // a sessão em memória (e em sessionStorage, só neste separador)
+  var demo = null;    // dados de exemplo (rascunho)
+
+  // ---------- pedidos ----------
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (opts.token || SUPABASE_KEY), 'Content-Type': 'application/json' };
+    return fetch(SUPABASE_URL + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined })
+      .then(function (r) { return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; } return { status: r.status, data: j }; }); });
+  }
+  function failText(res) {
+    var d = res.data || {}, raw = String([d.msg, d.error_description, d.message, d.error, d.error_code].filter(Boolean).join(' ')).toLowerCase();
+    if (/invalid login credentials|invalid_credentials|invalid_grant/.test(raw)) return 'Email ou palavra-passe incorrectos.';
+    if (/email not confirmed|email_not_confirmed/.test(raw)) return 'Confirme o seu email (enviámos-lhe uma ligação) antes de entrar.';
+    if (/already registered|already been registered|user_already_exists/.test(raw)) return 'Já existe uma conta com este email.';
+    if (/password should|weak_password|at least/.test(raw)) return 'A palavra-passe é fraca: use pelo menos 8 caracteres.';
+    if (/not authorized|email_address_not_authorized/.test(raw)) return 'Não conseguimos enviar o email. Escreva para optimobsystem@gmail.com.';
+    if (/rate limit|too many|over_request_rate_limit|over_email_send_rate_limit/.test(raw) || res.status === 429) return 'Demasiadas tentativas. Aguarde um minuto e tente outra vez.';
+    return 'Não foi possível concluir (código ' + res.status + ').';
+  }
+  function offline() { return 'Sem ligação à internet (ou o servidor não responde).'; }
+
+  function save(data) {
+    var user = data.user || {}, meta = user.user_metadata || {};
+    mem = { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)), email: user.email || (mem && mem.email), name: meta.name || (mem && mem.name) };
+    store.set('optimob.sess', JSON.stringify(mem));
+  }
+  function load() { try { var t = store.get('optimob.sess'); mem = t ? JSON.parse(t) : null; } catch (e) { mem = null; } }
+  function token() {
+    if (!mem) return Promise.reject(new Error('sem_sessao'));
+    if (mem.expires_at > Date.now() / 1000 + 60) return Promise.resolve(mem.access_token);
+    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: mem.refresh_token } }).then(function (r) {
+      if (r.status === 200 && r.data && r.data.access_token) { save(r.data); return mem.access_token; }
+      mem = null; store.del('optimob.sess'); throw new Error('sem_sessao');
+    });
+  }
+
+  // ---------- ecrãs ----------
+  function show(view) { $('v-login').hidden = view !== 'login'; $('v-conta').hidden = view !== 'conta'; $('out').hidden = view !== 'conta'; if (view === 'login') $('who').textContent = ''; }
+  function say(el, text, kind) { el.textContent = text || ''; el.className = 'msg mono' + (kind ? ' ' + kind : ''); }
+  function fmtDate(iso) { if (!iso) return '—'; var p = String(iso).slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso; }
+  function fmtSeen(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  function daysLeft(iso) { var a = new Date(String(iso).slice(0, 10) + 'T00:00:00Z'), n = new Date(); var b = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); return Math.round((a - b) / 86400000); }
+
+  function render(acc) {
+    show('conta');
+    $('who').textContent = acc.email || '';
+    $('hello').textContent = acc.name ? 'Olá, ' + acc.name + '.' : 'Olá.';
+    var lic = acc.licenca, chip = $('chip'), note = $('p-note');
+    note.hidden = true; note.className = 'note';
+    if (!lic) {
+      $('p-nome').textContent = '—'; $('p-ate').textContent = '—'; $('p-postos').textContent = '—';
+      chip.className = 'chip bad'; $('chip-t').textContent = 'Sem licença';
+      note.hidden = false; note.className = 'note bad'; note.textContent = 'Esta conta não tem licença. Escreva para optimobsystem@gmail.com.';
+    } else {
+      var left = daysLeft(lic.valido_ate), ended = left < 0;
+      $('p-nome').textContent = PLANS[lic.plano] || lic.plano;
+      $('p-ate').textContent = fmtDate(lic.valido_ate);
+      $('p-postos').textContent = acc.postos.length + ' de ' + lic.postos;
+      if (ended) {
+        chip.className = 'chip bad'; $('chip-t').textContent = 'Terminada';
+        note.hidden = false; note.className = 'note bad';
+        note.textContent = (lic.plano === 'teste' ? 'O seu teste terminou' : 'A sua licença terminou') + ' em ' + fmtDate(lic.valido_ate) + '. O plugin continua a abrir e a mostrar os modelos, mas não cria, não altera nem exporta. Escolha um plano para continuar.';
+      } else if (lic.plano === 'teste') {
+        chip.className = 'chip warn'; $('chip-t').textContent = 'Teste';
+        note.hidden = false; note.className = 'note warn';
+        note.textContent = (left === 0 ? 'O teste acaba hoje.' : 'Faltam ' + left + ' dias para o teste acabar.') + ' No teste não se exporta nenhum ficheiro e não há maquinação nem CNC.';
+      } else {
+        chip.className = 'chip ok'; $('chip-t').textContent = 'Activa';
+      }
+    }
+    renderBuy(lic, lic ? daysLeft(lic.valido_ate) < 0 : true);
+    var ul = $('postos'); ul.textContent = '';
+    acc.postos.forEach(function (p) {
+      var li = document.createElement('li'), box = document.createElement('div'), nm = document.createElement('div'), sub = document.createElement('div'), btn = document.createElement('button');
+      nm.className = 'nm'; nm.textContent = p.nome || '(sem nome)';
+      sub.className = 'sub mono'; sub.textContent = 'Última vez: ' + fmtSeen(p.visto_em);
+      box.appendChild(nm); box.appendChild(sub);
+      btn.type = 'button'; btn.className = 'btn btn-ghost btn-sm'; btn.textContent = 'Libertar';
+      btn.addEventListener('click', function () { release(p, btn); });
+      li.appendChild(box); li.appendChild(btn); ul.appendChild(li);
+    });
+    $('postos-vazio').hidden = acc.postos.length > 0;
+    var v = acc.versao;
+    $('v-versao').textContent = v ? 'Versão ' + v.versao : 'Ainda sem versão';
+    $('v-notas').hidden = !(v && v.notas); $('v-notas').textContent = v && v.notas ? v.notas : '';
+    $('dl').disabled = !v;
+    say($('dl-msg'), v ? 'O link de descarga vale 60 segundos.' : 'A primeira versão para clientes ainda não está publicada.', '');
+    current = acc;
+  }
+  var current = null;
+
+  // ---------- comprar um plano (Paddle) ----------
+  var paddleReady = null;
+  function configured() { return !!(PADDLE.token && PADDLE.prices.profissional && PADDLE.prices.equipa); }
+  function renderBuy(lic, ended) {
+    var paid = lic && lic.plano !== 'teste' && !ended;   // quem já tem um plano pago activo não compra outro aqui
+    $('buy').hidden = false;
+    document.querySelectorAll('[data-buy]').forEach(function (b) { b.hidden = !!paid; b.disabled = !configured() && !demo; });
+    $('buy-note').textContent = paid ? 'Para mudar de plano ou cancelar, escreva para optimobsystem@gmail.com.' : (configured() || demo ? '' : 'A compra abre no lançamento');
+  }
+  function loadPaddle() {
+    if (paddleReady) return paddleReady;
+    paddleReady = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+      s.onload = function () {
+        try {
+          if (PADDLE.env === 'sandbox') window.Paddle.Environment.set('sandbox');
+          window.Paddle.Initialize({ token: PADDLE.token, eventCallback: onPaddle });
+          resolve(window.Paddle);
+        } catch (e) { reject(e); }
+      };
+      s.onerror = function () { paddleReady = null; reject(new Error('paddle')); };
+      document.head.appendChild(s);
+    });
+    return paddleReady;
+  }
+  function userId() {   // o identificador da conta (campo «sub» do código de sessão); vai com o pagamento para o servidor saber de quem é a licença
+    try { var p = mem.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(atob(p)).sub || null; } catch (e) { return null; }
+  }
+  function buy(plano) {
+    var note = $('buy-note');
+    if (demo) { note.textContent = 'No site publicado abre aqui o pagamento seguro do Paddle.'; return; }
+    if (!configured()) { note.textContent = 'A compra abre no lançamento.'; return; }
+    var uid = userId();
+    if (!uid) { note.textContent = 'A sessão terminou: entre outra vez.'; return; }
+    note.textContent = 'A abrir o pagamento…';
+    loadPaddle().then(function (Paddle) {
+      Paddle.Checkout.open({ items: [{ priceId: PADDLE.prices[plano], quantity: 1 }], customer: { email: mem.email }, customData: { user_id: uid } });
+      note.textContent = '';
+    }).catch(function () { note.textContent = 'Não foi possível abrir o pagamento. Tente outra vez ou escreva para optimobsystem@gmail.com.'; });
+  }
+  function onPaddle(ev) {
+    if (!ev || ev.name !== 'checkout.completed') return;
+    var note = $('buy-note'), tries = 0;
+    note.textContent = 'Pagamento recebido. A activar a licença…';
+    (function poll() {   // o aviso do Paddle chega ao servidor em segundos
+      loadAccount().then(function (acc) {
+        var lic = acc.licenca;
+        if (lic && lic.plano !== 'teste' && daysLeft(lic.valido_ate) >= 0) { render(acc); return; }
+        if (++tries < 10) setTimeout(poll, 3000);
+        else note.textContent = 'O pagamento foi recebido; a licença pode demorar uns minutos. Actualize a página.';
+      }).catch(function () { if (++tries < 10) setTimeout(poll, 3000); });
+    })();
+  }
+  document.querySelectorAll('[data-buy]').forEach(function (b) { b.addEventListener('click', function () { buy(b.dataset.buy); }); });
+
+  // ---------- dados da conta ----------
+  function loadAccount() {
+    if (demo) return Promise.resolve(demo());
+    var tk;
+    return token().then(function (t) {
+      tk = t;
+      return Promise.all([
+        api('/rest/v1/licencas?select=plano,valido_ate,postos&order=valido_ate.desc&limit=1', { token: tk }),
+        api('/rest/v1/postos?select=id,dispositivo,nome,visto_em&order=visto_em.desc', { token: tk }),
+        api('/rest/v1/versoes?select=versao,notas&order=publicada_em.desc&limit=1', { token: tk })
+      ]);
+    }).then(function (r) {
+      if (r[0].status === 401) throw new Error('sem_sessao');
+      return { email: mem.email, name: mem.name, licenca: (r[0].data && r[0].data[0]) || null, postos: r[1].data || [], versao: (r[2].data && r[2].data[0]) || null };
+    });
+  }
+  function enter() {
+    loadAccount().then(render).catch(function (e) {
+      if (e && e.message === 'sem_sessao') { show('login'); say($('auth-msg'), 'A sessão terminou: entre outra vez.', 'err'); }
+      else { show('login'); say($('auth-msg'), offline(), 'err'); }
+    });
+  }
+
+  // ---------- acções ----------
+  function release(p, btn) {
+    btn.disabled = true;
+    if (demo) { current.postos = current.postos.filter(function (x) { return x !== p; }); render(current); return; }
+    token().then(function (t) { return api('/rest/v1/rpc/libertar_posto', { method: 'POST', token: t, body: { p_dispositivo: p.dispositivo } }); })
+      .then(function (r) { if (r.status !== 200) { btn.disabled = false; alert('Não foi possível libertar este computador (código ' + r.status + ').'); return; } enter(); })
+      .catch(function () { btn.disabled = false; alert(offline()); });
+  }
+  function download() {
+    var btn = $('dl'), msg = $('dl-msg');
+    btn.disabled = true; say(msg, 'A preparar a descarga…', '');
+    if (demo) { btn.disabled = false; say(msg, 'No site publicado, o ficheiro começa a descarregar aqui.', 'ok'); return; }
+    token().then(function (t) { return api('/functions/v1/descarregar-plugin', { method: 'POST', token: t }); }).then(function (r) {
+      btn.disabled = false;
+      if (r.status === 200 && r.data && r.data.url) { say(msg, 'A descarregar a versão ' + r.data.versao + '…', 'ok'); window.location.assign(r.data.url); return; }
+      var e = r.data && r.data.erro;
+      say(msg, e === 'expirada' ? 'A licença terminou: escolha um plano para voltar a descarregar.' : e === 'sem_licenca' ? 'Esta conta não tem licença.' : e === 'sem_versao' || e === 'ficheiro_em_falta' ? 'A primeira versão para clientes ainda não está publicada.' : 'Não foi possível descarregar (código ' + r.status + ').', 'err');
+    }).catch(function () { btn.disabled = false; say(msg, offline(), 'err'); });
+  }
+  function signOut() {
+    var t = mem && mem.access_token; demo = null;
+    if (t) api('/auth/v1/logout?scope=local', { method: 'POST', token: t }).catch(function () { /* sem internet: termina-se só aqui */ });
+    mem = null; store.del('optimob.sess'); show('login'); say($('auth-msg'), '', '');
+  }
+
+  // ---------- entrar / criar / recuperar ----------
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function tab(up) {
+    $('t-in').setAttribute('aria-selected', String(!up)); $('t-up').setAttribute('aria-selected', String(up));
+    $('f-in').hidden = up; $('f-up').hidden = !up; say($('auth-msg'), '', '');
+  }
+  $('t-in').addEventListener('click', function () { tab(false); });
+  $('t-up').addEventListener('click', function () { tab(true); });
+
+  $('f-in').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('in-email').value.trim(), pw = $('in-pw').value, msg = $('auth-msg');
+    if (!EMAIL_RE.test(email) || !pw) { say(msg, 'Preencha o email e a palavra-passe.', 'err'); return; }
+    say(msg, 'A entrar…', '');
+    api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: pw } }).then(function (r) {
+      if (r.status === 200 && r.data && r.data.access_token) { save(r.data); $('in-pw').value = ''; say(msg, '', ''); enter(); }
+      else say(msg, failText(r), 'err');
+    }).catch(function () { say(msg, offline(), 'err'); });
+  });
+  $('f-up').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = $('auth-msg'), name = $('up-name').value.trim(), email = $('up-email').value.trim(), pw = $('up-pw').value;
+    if ($('up-bot').value) return;
+    if (!EMAIL_RE.test(email)) { say(msg, 'Escreva um email válido.', 'err'); return; }
+    if (pw.length < 8) { say(msg, 'A palavra-passe tem de ter pelo menos 8 caracteres.', 'err'); return; }
+    say(msg, 'A criar a conta…', '');
+    api('/auth/v1/signup' + BACK, { method: 'POST', body: { email: email, password: pw, data: { name: name } } }).then(function (r) {
+      if (r.status === 200 || r.status === 201) { $('up-pw').value = ''; say(msg, 'Conta criada. Enviámos-lhe um email: confirme-o e depois entre. Tem 7 dias de teste.', 'ok'); }
+      else say(msg, failText(r), 'err');
+    }).catch(function () { say(msg, offline(), 'err'); });
+  });
+  $('forgot').addEventListener('click', function () {
+    var email = $('in-email').value.trim(), msg = $('auth-msg');
+    if (!EMAIL_RE.test(email)) { say(msg, 'Escreva primeiro o email da conta.', 'err'); $('in-email').focus(); return; }
+    api('/auth/v1/recover' + BACK, { method: 'POST', body: { email: email } }).then(function (r) {
+      say(msg, r.status === 200 ? 'Se o email existir, enviámos-lhe uma ligação para criar nova palavra-passe.' : failText(r), r.status === 200 ? 'ok' : 'err');
+    }).catch(function () { say(msg, offline(), 'err'); });
+  });
+  $('out').addEventListener('click', signOut);
+  $('dl').addEventListener('click', download);
+
+  // ---------- regresso pelos emails (confirmar a conta, nova palavra-passe) ----------
+  var recovery = null;
+  function fromEmail() {
+    var h = location.hash.replace(/^#/, '');
+    if (!/(^|&)(access_token|error)=/.test(h)) return false;
+    var q = new URLSearchParams(h);
+    history.replaceState(null, '', location.pathname + location.search);   // o código não fica no endereço nem no histórico
+    var msg = $('auth-msg'), at = q.get('access_token');
+    if (!at) { show('login'); say(msg, 'A ligação do email já não é válida. Peça outra.', 'err'); return true; }
+    var data = { access_token: at, refresh_token: q.get('refresh_token'), expires_in: Number(q.get('expires_in')) || 3600 };
+    if (q.get('type') === 'recovery') {
+      recovery = data; show('login');
+      document.querySelector('.tabs').hidden = true; $('f-in').hidden = true; $('f-up').hidden = true; $('f-new').hidden = false;
+      say(msg, 'Escreva a nova palavra-passe.', '');
+      return true;
+    }
+    api('/auth/v1/user', { token: at }).then(function (r) {
+      if (r.status !== 200) { show('login'); say(msg, 'A ligação do email já não é válida. Entre com o seu email e palavra-passe.', 'err'); return; }
+      data.user = r.data; save(data); enter();
+    }).catch(function () { show('login'); say(msg, offline(), 'err'); });
+    return true;
+  }
+  $('f-new').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = $('auth-msg'), pw = $('new-pw').value;
+    if (pw.length < 8) { say(msg, 'A palavra-passe tem de ter pelo menos 8 caracteres.', 'err'); return; }
+    say(msg, 'A guardar…', '');
+    api('/auth/v1/user', { method: 'PUT', token: recovery.access_token, body: { password: pw } }).then(function (r) {
+      if (r.status !== 200) { say(msg, failText(r), 'err'); return; }
+      $('new-pw').value = ''; recovery.user = r.data; save(recovery); recovery = null;
+      $('f-new').hidden = true; document.querySelector('.tabs').hidden = false; tab(false); enter();
+    }).catch(function () { say(msg, offline(), 'err'); });
+  });
+
+  // ---------- arranque ----------
+  load();
+  if (!fromEmail()) { if (mem) enter(); else show('login'); }
+})();
+</script>
+</body>
+</html>
